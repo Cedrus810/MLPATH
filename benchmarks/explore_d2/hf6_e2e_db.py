@@ -12,10 +12,17 @@ negative mode or D2 scan information is used.
 One JSON per attempt (k_pose); existing files count towards the budget and are skipped, so
 rerunning resumes.
 
-    python hf6_e2e_db.py OUT_DIR RUN_DIR BUDGET SEED [MAX_ATTEMPTS]
+    python hf6_e2e_db.py OUT_DIR RUN_DIR BUDGET SEED [MAX_ATTEMPTS [SEPARATION_A]]
+
+MAX_ATTEMPTS 0 = no cap. SEPARATION_A (2026-12-22): dimer_separation; default = ASE's 1e-4 A,
+which is below the fp32 force noise (DONE_LOG 2026-12-06), so new baselines pass 0.01.
+Env DB_GPU_MEM_GB (2026-12-22): cap of this process' GPU memory when several share a card. A
+fragmented structure makes POLAR-1's k-space grid grow without bound; the attempt then ends as
+error:OutOfMemoryError (its forwards count) and the cap keeps it from starving the others.
 """
 
 import json
+import os
 import sys
 import time
 import traceback
@@ -36,10 +43,11 @@ from explore.streams import stream  # noqa: E402
 CAP = 3000
 
 
-def attempt(pose, factory, seed, fmax):
+def attempt(pose, factory, seed, fmax, separation=None):
     atoms = pose.copy()
     atoms.calc = factory()
-    d = MinModeAtoms(atoms, DimerControl(logfile=None), random_seed=seed)
+    kw = {} if separation is None else {"dimer_separation": separation}
+    d = MinModeAtoms(atoms, DimerControl(logfile=None, **kw), random_seed=seed)
     start = atoms.positions.copy()
     converged, stop, opt = False, None, None
     try:
@@ -65,6 +73,7 @@ def main():
     out, run_dir = Path(sys.argv[1]), Path(sys.argv[2])
     budget, seed = int(sys.argv[3]), int(sys.argv[4])
     max_attempts = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+    separation = float(sys.argv[6]) if len(sys.argv) > 6 else None
     out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     fmax = manifest["settings"]["fmax_eV_A"]
@@ -77,6 +86,11 @@ def main():
     order = sorted(
         range(len(poses)), key=lambda i: float(stream(seed, "db", poses[i][0]).random())
     )
+    import torch
+
+    if os.environ.get("DB_GPU_MEM_GB"):
+        total = torch.cuda.get_device_properties(0).total_memory / 1024**3
+        torch.cuda.set_per_process_memory_fraction(float(os.environ["DB_GPU_MEM_GB"]) / total)
     calc = polar1("cuda", "float32")
     spent, n = 0, 0
     k = 0
@@ -95,10 +109,11 @@ def main():
             s = int(stream(seed, "db", pose_id, str(k)).integers(2**31))
             t0 = time.monotonic()
             try:
-                res = attempt(pose, view_factory(calc, ledger), s, fmax)
+                res = attempt(pose, view_factory(calc, ledger), s, fmax, separation)
             except Exception as exc:
                 res = {"status": f"error:{type(exc).__name__}", "error": str(exc),
                        "traceback": traceback.format_exc()}  # fmt: skip
+            torch.cuda.empty_cache()  # give back what a fragmented structure reserved
             ledger.close()
             spent += ledger.spent
             res |= {
@@ -117,7 +132,8 @@ def main():
             )
         k += 1
     (out / "done.json").write_text(
-        json.dumps({"budget": budget, "spent": spent, "attempts": n})
+        json.dumps({"budget": budget, "spent": spent, "attempts": n,
+                    "dimer_separation": separation})
     )
 
 
