@@ -1,8 +1,8 @@
 #!/bin/bash
 # 2026-11-24 b09 chain diagnosis (geometry only, CPU) for the two C:-Cb paths of b09 sB.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 D=benchmarks/afir_mc/results/2026-11-24/e2_b09_sB/b09_sB
 O=benchmarks/afir_mc/results/2026-11-24/b09_chain_diag
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4

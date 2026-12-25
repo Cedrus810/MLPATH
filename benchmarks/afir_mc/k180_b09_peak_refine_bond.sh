@@ -1,8 +1,8 @@
 #!/bin/bash
 # 2026-11-25 peak-window refinement with bond-change windows (user "可以 顺着往下做").
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 O=benchmarks/afir_mc/results/2026-11-25/b09_peak_refine_bond
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512
 mkdir -p $O

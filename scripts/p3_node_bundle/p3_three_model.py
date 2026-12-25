@@ -52,7 +52,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 from _env_guard import guard, shard_arg, model_info
 
 SHARD, NSHARD, ARGV = shard_arg(sys.argv)
-MACEDIR = Path(os.environ.get("P3_MACE_DIR", "/home/ruigengji/MLP/mace"))
+MACEDIR = Path(os.environ.get("P3_MACE_DIR", "<home>/MLP/mace"))
 CANDIDATES = [MACEDIR / "MACE-OFF24_medium.model",
               MACEDIR / "mace-omol-0-extra-large-4M.model",
               MACEDIR / "MACE-POLAR-1-M.model"]

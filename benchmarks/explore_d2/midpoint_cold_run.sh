@@ -3,7 +3,7 @@
 # Rerunning the same command resumes: finished JSONs are skipped.
 #   bash midpoint_cold_run.sh MODE    (MODE = AB | CD)
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 R=benchmarks/explore_d2/results
 OUT=$R/2026-11-01/midpoint_cold/full
 mkdir -p "$OUT"
@@ -14,5 +14,5 @@ RUNS=(
   $R/2026-10-29/b05_hf_v4_sA $R/2026-10-29/b05_hf_v4_sB
 )
 export OMP_NUM_THREADS=16 MKL_NUM_THREADS=16
-exec /home/ruigengji/miniforge3/envs/openmm_dev/bin/python benchmarks/explore_d2/midpoint_cold_replay.py \
+exec $HOME/miniforge3/envs/openmm_dev/bin/python benchmarks/explore_d2/midpoint_cold_replay.py \
   "$OUT" "$1" 3 30 20261101 0 "${RUNS[@]}"

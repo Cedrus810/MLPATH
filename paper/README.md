@@ -48,7 +48,7 @@
 
 ```sh
 python paper/tools/build_draft_evidence.py
-MPLCONFIGDIR=/tmp/mlpath-draft-mpl /home/ruigengji/miniforge3/envs/openmm_dev/bin/python paper/tools/build_draft_evidence.py --figures
+MPLCONFIGDIR=/tmp/mlpath-draft-mpl <home>/miniforge3/envs/openmm_dev/bin/python paper/tools/build_draft_evidence.py --figures
 ```
 
 脚本仅读取五份明确路径的汇总；每项费用求和与汇总值核对后生成表格，并将镜像修正作为显式叠加。它不调用模型，不更新历史结果。SI S1 列出全部生成文件。正文和 SI 的 Markdown 是本版主文件，未制作 Word/LaTeX/PDF 正文导出。

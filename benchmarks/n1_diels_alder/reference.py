@@ -38,7 +38,7 @@ from prrs.runner import confirm_minimum, descend_saddle, side_seed  # noqa: E402
 from prrs.search import _stamped_with_charge  # noqa: E402
 
 SEED = 20261109
-PY = "/home/ruigengji/miniforge3/envs/openmm_dev/bin/python"
+PY = "<home>/miniforge3/envs/openmm_dev/bin/python"
 FORMING = ((0, 11), (3, 12))  # build.py module order: C1-C6, C4-C7
 
 

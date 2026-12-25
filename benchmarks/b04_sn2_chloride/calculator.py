@@ -19,8 +19,8 @@ there is exactly one place that decides it.
 from pathlib import Path
 
 MODELS = {
-    "polar1": ("/home/ruigengji/MLP/mace/MACE-POLAR-1-M.model", "PolarMACE"),
-    "omol0": ("/home/ruigengji/MLP/mace/mace-omol-0-extra-large-4M.model", "MACE"),
+    "polar1": ("<home>/MLP/mace/MACE-POLAR-1-M.model", "PolarMACE"),
+    "omol0": ("<home>/MLP/mace/mace-omol-0-extra-large-4M.model", "MACE"),
 }
 
 

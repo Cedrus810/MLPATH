@@ -3,8 +3,8 @@
 # saddle -> short String + fixed-direction climb (user 2026-11-23 「可以」). Checkpoints
 # k = 0,2,10,50,200. Identification afterwards (classify_b09 with symmetric RMSD).
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 R=benchmarks/afir_mc/results/2026-11-22/b09_phase1
 D=benchmarks/afir_mc/results/2026-11-24/e2_b09_sB
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512

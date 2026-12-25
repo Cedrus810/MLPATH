@@ -7,13 +7,13 @@
 #    the (charge, spin) of every structure POLAR-1 evaluates into <out>/rep_<run>/seen.json.
 #
 # Resumable: pars refine skips representatives already refined under the same conditions.
-# Originally run 2026-10-05 on kasuga01 with outputs in a session scratchpad (since moved to
+# Originally run 2026-10-05 on <host-a> with outputs in a session scratchpad (since moved to
 # results/2026-10-05/real_b04/); paths below are the in-repo equivalents.
 #
 # Usage: benchmarks/pars_integrity/real_b04/gpu_batch.sh <out dir> [run ...]
 #   default runs: b04_probe b04_probe2_openceiling b04_probe3_rigidbond b04_frozen1 b04_frozen2
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 OUT=${1:?usage: gpu_batch.sh <out dir> [run ...]}
 shift
 RUNS=("$@")
@@ -21,7 +21,7 @@ RUNS=("$@")
 HERE=benchmarks/pars_integrity/real_b04
 export OPENBLAS_NUM_THREADS=1 PYTHONPATH=pars/src:src:.:$HERE
 export PYTHONFAULTHANDLER=1 PYTHONUNBUFFERED=1   # a hard crash leaves a traceback in the log
-PY=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+PY=$HOME/miniforge3/envs/openmm_dev/bin/python
 # TRACE_EVERY=<seconds>: run refine through traced_pars.py (periodic stack dumps into the log)
 PARS=($PY -m pars)
 [ -z "${TRACE_EVERY:-}" ] || PARS=($PY "$HERE/traced_pars.py")

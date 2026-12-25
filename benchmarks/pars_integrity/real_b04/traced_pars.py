@@ -1,7 +1,7 @@
 """`python -m pars ...` with every thread's stack dumped to stderr every TRACE_EVERY seconds.
 
 Diagnostic for the probe3 t4 refinement that ran ~67 min without output and then vanished
-(2026-10-05 on kasuga01, 2026-10-08 on kasuga02): the periodic dumps show where it spends
+(2026-10-05 on <host-a>, 2026-10-08 on <host-b>): the periodic dumps show where it spends
 its time, and PYTHONFAULTHANDLER covers a hard crash. A SIGKILL leaves neither; then the
 exit code in gpu_batch.sh's RUN_EXIT line is the only record.
 """

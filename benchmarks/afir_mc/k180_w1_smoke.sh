@@ -3,8 +3,8 @@
 # window locator (default) + A/C/D + --double-xx first + --double-order class + --reflow, on
 # N1 sA with 4 orientations, 2 reflow orientations per new conformer, budget 80 000.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 D=benchmarks/afir_mc/results/2026-11-26/w1_smoke180
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512
 mkdir -p $D

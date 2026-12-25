@@ -2,8 +2,8 @@
 # 2026-11-25 smoke of --locator window (explore.afir_window; user "可以") on b04 sA, the
 # PBS 29729 settings otherwise, budget capped at 40 000; then afir_validate.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 D=benchmarks/afir_mc/results/2026-11-25/window_smoke180
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512
 mkdir -p $D

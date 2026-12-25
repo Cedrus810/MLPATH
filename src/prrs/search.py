@@ -992,7 +992,7 @@ class ReactionSearch:
                 # WHERE the run happened, as its own field. Before this the manifest
                 # carried only the kernel string inside versions()["platform"], so
                 # telling two hosts apart worked by accident -- it happens to differ
-                # between kasuga02 and yayoi, and would not between two identically
+                # between <host-b> and <cluster>, and would not between two identically
                 # provisioned machines. This project has already voided one batch to
                 # provenance it could not reconstruct (HANDOFF.md section 9), so the
                 # host is recorded rather than inferred. platform.node() rather than

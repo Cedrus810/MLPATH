@@ -2,7 +2,7 @@
 # part of every result -- backend parity went red once on an openmm point release, so
 # nothing that is merely a developer convenience may be installed into it. RUFF lives in
 # .venv-tools, which exists only so formatting can never move openmm, torch or mace.
-PYTHON ?= /home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+PYTHON ?= $(HOME)/miniforge3/envs/openmm_dev/bin/python
 RUFF   ?= .venv-tools/bin/ruff
 
 .PHONY: help tools fmt fmt-check lint test digest check hash

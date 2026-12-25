@@ -3,10 +3,10 @@
 # fixed tangent: node / span2 / hermite, string snapshots k = 0,2,5,10; same 5 cached N1 DA
 # paths as n1_direction_study; afir_validate per arm and k.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 R=benchmarks/afir_mc/results/2026-11-19
 D=$R/n1_tangent_variants
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 export OMP_NUM_THREADS=16 MKL_NUM_THREADS=16
 mkdir -p $D
 $P -u benchmarks/afir_mc/n1_tangent_variants.py --out $D \

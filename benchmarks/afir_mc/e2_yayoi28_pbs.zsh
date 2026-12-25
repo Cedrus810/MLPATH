@@ -1,26 +1,26 @@
 #!/bin/zsh
-# PBS 模板。只改标了 ← 的几处，其余不动。来源：/home/ruigengji/E3D/learn_thermal.zsh 头部（跑通过）。
+# PBS 模板。只改标了 ← 的几处，其余不动。来源：$HOME/E3D/learn_thermal.zsh 头部（跑通过）。
 # 不加 set -u（mamba activate 遇到未定义变量会退出）；不夹带冒烟/测试步骤。
 # 提交：qsub job.zsh
 # E2（docs/TS_LOCATOR_DESIGN_2026-11-19.md §5）：b04 / b05 两种子，PBS 29729 的 84 条括区路径，短 String + 固定方向爬坡。
 # 第 2 版（作业 32178 失败后）：四块依次跑（并行时四个进程挤一张 3090 OOM）；zsh 里 $k:$sys 被当成修饰符，变量全加花括号。
 #PBS -q default
-#PBS -l select=1:ncpus=32:ngpus=1:mem=54gb:host=yayoi28
+#PBS -l select=1:ncpus=32:ngpus=1:mem=54gb:host=<cluster-node>
 #PBS -l walltime=72:00:00
 #PBS -j oe
 #PBS -N e2_b04b05
 test $PBS_O_WORKDIR && cd $PBS_O_WORKDIR
 . /home/apps/Modules/init/profile.sh
-export MODULEPATH=/home/ruigengji/modulefiles:$MODULEPATH
+export MODULEPATH=$HOME/modulefiles:$MODULEPATH
 
-export MAMBA_EXE=/home/ruigengji/miniforge3/bin/mamba
-export MAMBA_ROOT_PREFIX=/home/ruigengji/miniforge3
-source /home/ruigengji/miniforge3/etc/profile.d/mamba.sh
+export MAMBA_EXE=$HOME/miniforge3/bin/mamba
+export MAMBA_ROOT_PREFIX=$HOME/miniforge3
+source $HOME/miniforge3/etc/profile.d/mamba.sh
 mamba activate openmm_dev
 
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 export OMP_NUM_THREADS=32 MKL_NUM_THREADS=32
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 echo "=== $(date '+%F %T')  host $(hostname) ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 

@@ -5,7 +5,7 @@
 # status "running", so its mere existence cannot tell a finished run from one that died
 # mid-flight. The status field plus a liveness check can.
 cd "$(dirname "$0")/.."
-PY=${PY:-/home/ruigengji/miniforge3/envs/openmm_dev/bin/python}
+PY=${PY:-$HOME/miniforge3/envs/openmm_dev/bin/python}
 printf "%-6s %-26s %-8s %-7s %s\n" seed status alive trials note
 for d in runs/p2_T300_seed*; do
   [ -d "$d" ] || continue

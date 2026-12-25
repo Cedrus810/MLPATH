@@ -185,7 +185,7 @@ def test_brackets_carry_a_committor_record_when_shots_are_enabled(
 def test_a_shot_that_terminates_is_judged_a_basin_not_other(tmp_path):
     """The hole the first production run fell into: A and B unreachable by construction.
 
-    2026-09-22, P1 on kasuga02: every bracket reported A 0 / B 0 / other 16, and the
+    2026-09-22, P1 on <host-b>: every bracket reported A 0 / B 0 / other 16, and the
     48 endpoints were all quenched, converged, and sitting in a basin. Judging read
     `record["target_microstate"]` -- a key written only by the SCAN path, after
     registry.admit -- so no shot could ever be anything but "other". The shape test

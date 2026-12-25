@@ -2,7 +2,7 @@
 # interpreter only ever runs tests and the module itself, formatting lives in
 # the parent's .venv-tools so nothing can move torch/mace/openmm. RUFF points
 # at the parent checkout by default; adjust it after extracting this folder.
-PYTHON ?= /home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+PYTHON ?= $(HOME)/miniforge3/envs/openmm_dev/bin/python
 RUFF   ?= ../.venv-tools/bin/ruff
 
 .PHONY: help fmt fmt-check lint test check

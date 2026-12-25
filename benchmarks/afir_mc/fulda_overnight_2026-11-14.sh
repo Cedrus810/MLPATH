@@ -1,16 +1,16 @@
 #!/bin/bash
-# Overnight queue on fulda (RTX 5090), 2026-11-14 (user: "这个下班 跑 所以你是不是 多准备一点计算").
-# All code paths were smoked on fulda the same day. Each item resumes (wave files); a failing
+# Overnight queue on <gpu-host> (RTX 5090), 2026-11-14 (user: "这个下班 跑 所以你是不是 多准备一点计算").
+# All code paths were smoked on <gpu-host> the same day. Each item resumes (wave files); a failing
 # item does not stop the queue. Rerun this script to resume the whole queue.
 #  1. SC-AFIR, reactant MINs = input + 32 random orientations, budget 5 x B* (B* = D2-HF-v1.5
 #     ledger of the same system / seed; R at B* is read back from the per-wave spend);
 #  2. MC-AFIR (force between whole fragments) as the no-pair-grouping control, budget B*;
 #  3. validation (order + reference match + distinct TS / events) of everything above.
 set -uo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 D=benchmarks/afir_mc/results/2026-11-14/overnight
 mkdir -p $D
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 R=benchmarks/afir_mc/run_mc_afir_batch.py
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
 run() {  # name, then runner args

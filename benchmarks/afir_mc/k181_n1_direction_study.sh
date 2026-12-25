@@ -2,10 +2,10 @@
 # 2026-11-19: when is the path direction good enough for the climbing image? 5 cached N1 DA
 # paths; string snapshots k = 0,10,25,50,100,200,400; climb from each; afir_validate per k.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 R=benchmarks/afir_mc/results/2026-11-19
 D=$R/n1_direction_study
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 export OMP_NUM_THREADS=16 MKL_NUM_THREADS=16
 mkdir -p $D
 $P -u benchmarks/afir_mc/n1_direction_study.py --out $D \

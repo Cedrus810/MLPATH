@@ -1,8 +1,8 @@
 #!/bin/bash
 # 2026-11-24 discriminating test: peak-window refinement + climb on the b09 sB C:-Cb chains.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 O=benchmarks/afir_mc/results/2026-11-24/b09_peak_refine
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512
 mkdir -p $O

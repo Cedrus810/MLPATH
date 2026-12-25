@@ -12,11 +12,11 @@
 #
 # Usage: benchmarks/carbene_ambimodal/optimize_b08_b09.sh <out dir>
 set -uo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 OUT=${1:?usage: optimize_b08_b09.sh <out dir>}
 S=benchmarks/carbene_ambimodal/structures
 export PYTHONPATH=.:src OPENBLAS_NUM_THREADS=1
-PY=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+PY=$HOME/miniforge3/envs/openmm_dev/bin/python
 mkdir -p "$OUT"
 
 TS=(ts/TS-CCl2 ts/TS-CCl2-C4 ts/TS-2OMe ts/TS-2OMe-cis ts/TS-2OMe-C2 ts/TS-2OMe-2)

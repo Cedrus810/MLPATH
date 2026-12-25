@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Run one ORCA job on kasuga02 with settings that match the machine.
+# Run one ORCA job on <gpu-host> with settings that match the machine.
 #
 # The first few jobs of 2026-09-04 were run with PAL32, no binding and
 # %maxcore 3000 -- that asks for 32 x 3000 MB = 96 GB on a 93 GB box, and it
 # spreads ranks across two NUMA nodes at random. Small jobs survived it by
 # luck. This script exists so nothing has to remember the right numbers.
 #
-#   kasuga02: 2 sockets x 20 cores = 40 physical (80 with HT, not used)
+#   <gpu-host>: 2 sockets x 20 cores = 40 physical (80 with HT, not used)
 #             NUMA node0 = 0-19,40-59   node1 = 20-39,60-79
 #             93 GB RAM
 #
@@ -14,8 +14,8 @@
 # The input's %pal / %maxcore lines are rewritten to match `nprocs`.
 set -euo pipefail
 
-HOST=${ORCA_HOST:-korakuen@192.168.0.183}
-ORCA=${ORCA_DIR:-/home/korakuen/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2}
+HOST=${ORCA_HOST:?set ORCA_HOST (e.g. user@gpu-host)}
+ORCA=${ORCA_DIR:-$HOME/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2}
 PHYSICAL=40          # physical cores; hyperthread siblings are deliberately unused
 RAM_MB=93000
 FRACTION=75          # percent of RAM ORCA may claim, leaving room for the OS

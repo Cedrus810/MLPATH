@@ -2,8 +2,8 @@
 # HF-5 N1 smoke on 180 (user 2026-11-09 「去180 冒烟」): measure-noise, then a small v1.2 run with
 # that noise_eV (b04-smoke-sized L0 and budgets). Covers the code path of n1_hf5_chain_pbs.zsh.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 R=benchmarks/explore_d2/results/2026-11-09
 N=$R/n1_noise_180
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8

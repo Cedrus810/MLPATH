@@ -4,8 +4,8 @@
 # same seed / shell / poses as PBS 29729 b04_sA, budget capped at 40 000 (PBS 29729 first
 # SN2 hit at 23 518). Not a recall measurement.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 D=benchmarks/afir_mc/results/2026-11-20/split_smoke180
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512
 mkdir -p $D

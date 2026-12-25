@@ -26,14 +26,14 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
-PY=${PY:-/home/ruigengji/miniforge3/envs/openmm_dev/bin/python}
+PY=${PY:-$HOME/miniforge3/envs/openmm_dev/bin/python}
 SEEDS=(17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79)
 PER_GPU=${2:-3}
 CONF=docs/experiments/configs
 INPUT=runs/p2_oxobutanal/p2_input.extxyz
 
 # The checkpoint now travels with the repo (models/), so nothing here depends on whose home
-# directory it happens to sit in. It was originally only under /home/kasuga/.cache, a home
+# directory it happens to sit in. It was originally only under $HOME/.cache, a home
 # with mode 700, which meant any job running as a different user could not read it at all.
 # Override for a machine that keeps it elsewhere:
 #   MACE_MODEL=/abs/path/to/MACE-OFF24_medium.model ./scripts/run_p2_temperature_scan.sh run
@@ -43,7 +43,7 @@ MACE_DEVICE=${MACE_DEVICE:-cuda}
 # $TMPDIR and removed it from an exit handler -- which fired as soon as the launcher finished
 # handing out seeds, i.e. while the LAST seed's python was still starting and had not yet
 # opened the file. Measured: seed 79 died with
-#   FileNotFoundError: '/var/tmp/pbs.3899.yayoi/p2_mace_kwargs.1470241.json'
+#   FileNotFoundError: '/var/tmp/pbs.3899.<cluster>/p2_mace_kwargs.1470241.json'
 # On PBS the job's TMPDIR is also wiped at job end, so the run could not be reproduced
 # afterwards either. Keeping the file is provenance, not litter: it records what ran.
 KW=$CONF/mace_kwargs.generated.json

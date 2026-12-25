@@ -3,7 +3,7 @@
 # (docs/PLAN_HF_MIDPOINT_FINE_FIRE_2026-11-04.md). Rerunning the same command resumes.
 #   bash midpoint_fire_validate_run.sh OUT_SUBDIR LIMIT REPEATS
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 R=benchmarks/explore_d2/results
 OUT=$R/2026-11-04/midpoint_fire_validate/$1
 mkdir -p "$OUT"
@@ -14,5 +14,5 @@ RUNS=(
   $R/2026-10-29/b05_hf_v4_sA $R/2026-10-29/b05_hf_v4_sB
 )
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
-exec /home/ruigengji/miniforge3/envs/openmm_dev/bin/python benchmarks/explore_d2/midpoint_fire_validate.py \
+exec $HOME/miniforge3/envs/openmm_dev/bin/python benchmarks/explore_d2/midpoint_fire_validate.py \
   "$OUT" 0.025 22 20261102 "$2" "$3" "${RUNS[@]}"

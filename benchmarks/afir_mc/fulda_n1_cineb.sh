@@ -2,10 +2,10 @@
 # 2026-11-19 (user 「可以试试」): CI-NEB on the AFIR path as TS locator, N1 DA paths of PBS 29729,
 # then the same afir_validate.py as the AFIR runs.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 R=benchmarks/afir_mc/results/2026-11-15/pbs_pair_double
 D=benchmarks/afir_mc/results/2026-11-19/n1_cineb
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
 mkdir -p $D
 $P -u benchmarks/afir_mc/n1_cineb_check.py --run $R/n1_sA --seed 20261023 --shell 2.1 --sc-poses 32 \

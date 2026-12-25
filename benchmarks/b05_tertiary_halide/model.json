@@ -2,7 +2,7 @@
   "status": "frozen_candidate",
   "chosen": "MACE-POLAR-1-M",
   "note": "Same checkpoint as b04, and deliberately the same file rather than a copy: b04's model.json carries the full candidate comparison, the QM reference protocol and the per-atom charge measurements, and duplicating them here would let the two drift. Read ../b04_sn2_chloride/model.json for the basis; this file records only what is specific to b05.",
-  "path": "/home/ruigengji/MLP/mace/MACE-POLAR-1-M.model",
+  "path": "<home>/MLP/mace/MACE-POLAR-1-M.model",
   "sha256": "fab8b8713c832f31a2a853aaa22fd638be8a369cbf5095e6b3e982a18d10e93a",
   "checkpoint_class": "PolarMACE",
   "mace_model_type": "PolarMACE",

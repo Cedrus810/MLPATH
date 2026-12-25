@@ -3,10 +3,10 @@
 # other 4 N1 DA paths of PBS 29729 (sA n25|0-11+3-12, n4|0-11+3-12; sB n25|0-11+3-12,
 # n6|0-11+3-12), then afir_validate.py.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 R=benchmarks/afir_mc/results/2026-11-15/pbs_pair_double
 D=benchmarks/afir_mc/results/2026-11-19/n1_string_rest181
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 export OMP_NUM_THREADS=16 MKL_NUM_THREADS=16
 mkdir -p $D
 $P -u benchmarks/afir_mc/n1_string_check.py --run $R/n1_sA --seed 20261023 --shell 2.1 --sc-poses 32 \

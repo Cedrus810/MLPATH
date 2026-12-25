@@ -63,7 +63,7 @@ kiwisolver @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build
 legacy-cgi @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_legacy-cgi_1761574469/work
 lightning-utilities==0.15.3
 # Editable install with no version control (lips==2.6.0)
--e /home/ruigengji/L-IPS/2.5
+-e <home>/L-IPS/2.5
 lmdb==2.3.0
 mace-torch==0.3.16
 markdown-it-py==4.2.0

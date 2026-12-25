@@ -1,8 +1,8 @@
 #!/bin/bash
 # 2026-11-19 smoke of e2_string_climb.py on 180: b04 sA (11 paths of PBS 29729), k = 0, 2.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 R=benchmarks/afir_mc/results/2026-11-15/pbs_pair_double
 D=benchmarks/afir_mc/results/2026-11-19/e2_smoke180
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8

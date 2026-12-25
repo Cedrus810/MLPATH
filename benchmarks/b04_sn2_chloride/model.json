@@ -4,7 +4,7 @@
   "candidates": [
     {
       "name": "MACE-omol-0-extra-large-4M",
-      "path": "/home/ruigengji/MLP/mace/mace-omol-0-extra-large-4M.model",
+      "path": "<home>/MLP/mace/mace-omol-0-extra-large-4M.model",
       "sha256": "1876b02448337595d9417f656f720e700140a1ac6d6d75308dab4aa85cf6d79a",
       "checkpoint_class": "ScaleShiftMACE",
       "mace_model_type": "MACE",
@@ -17,7 +17,7 @@
     },
     {
       "name": "MACE-POLAR-1-M",
-      "path": "/home/ruigengji/MLP/mace/MACE-POLAR-1-M.model",
+      "path": "<home>/MLP/mace/MACE-POLAR-1-M.model",
       "sha256": "fab8b8713c832f31a2a853aaa22fd638be8a369cbf5095e6b3e982a18d10e93a",
       "checkpoint_class": "PolarMACE",
       "mace_model_type": "PolarMACE",

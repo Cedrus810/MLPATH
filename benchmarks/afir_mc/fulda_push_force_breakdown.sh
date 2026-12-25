@@ -3,9 +3,9 @@
 # b05: E2-position paths of b05_smoke_expand_rho (2 orientations); N1: the three known
 # failure paths of the PBS N1 SC sA run (32 orientations).
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 D=benchmarks/afir_mc/results/2026-11-15
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
 $P -u benchmarks/afir_mc/push_force_breakdown.py --run $D/b05_smoke_expand_rho --system b05 \
   --seed 20261023 --shell 2.4 --sc-poses 2 --labels 'n1|2-14,n0|2-14,n1|5-14' \

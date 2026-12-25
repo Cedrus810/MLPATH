@@ -4,9 +4,9 @@
 # b05 SC (as b05_smoke_scan2000: 2 orientations, budget 300 000) then N1 SC (as
 # n1_smoke_frozen: 2 orientations, budget 80 000).
 set -euo pipefail
-cd /home/ruigengji/MLPATH
+cd $HOME/MLPATH
 D=benchmarks/afir_mc/results/2026-11-15
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512
 $P -u benchmarks/afir_mc/run_mc_afir_batch.py --system b05 --mode sc --sc-poses 2 \
   --out $D/b05_smoke_expand --seed 20261023 --shell 2.4 --budget 300000 --wave 32 > $D/b05_smoke_expand.log 2>&1 || echo "b05 FAILED"

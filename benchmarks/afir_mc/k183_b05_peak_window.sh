@@ -2,8 +2,8 @@
 # 2026-11-25 generality test: bond-change peak windows on the 19 b05 sB k-scan chains (user
 # "你要看183 空 你吃 183"). k = 0, 10, 200; then afir_validate per k.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 O=benchmarks/afir_mc/results/2026-11-25/b05_peak_window
 export OMP_NUM_THREADS=16 MKL_NUM_THREADS=16 AFIR_MAX_ATOMS_PER_CALL=256
 mkdir -p $O

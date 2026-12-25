@@ -4,8 +4,8 @@
 # 2026-11-15 defaults, 2 random orientations, small budget -- only to see the pipeline run on
 # b09 and measure per-step cost. Not a measurement of recall.
 set -euo pipefail
-cd /home/ruigengji/MLPATH
-P=/home/ruigengji/miniforge3/envs/openmm_dev/bin/python
+cd $HOME/MLPATH
+P=$HOME/miniforge3/envs/openmm_dev/bin/python
 IN=benchmarks/carbene_ambimodal/results/2026-11-20/b09_afir_input
 D=benchmarks/afir_mc/results/2026-11-20/b09_smoke180
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 AFIR_MAX_ATOMS_PER_CALL=512
