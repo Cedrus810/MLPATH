@@ -42,17 +42,22 @@ def perturbed_structure(numbers, positions, k, l, sign=+1, fraction=PERTURB_FRAC
 
 
 def perturbed_structure_pairs(numbers, positions, pairs, sign=+1, fraction=PERTURB_FRACTION,
-                              seed=0):  # fmt: skip
+                              seed=0, signs=None):  # fmt: skip
     """``perturbed_structure`` for several pairs at once: every listed distance scaled in
     the SAME least-squares fit, so the start does not depend on an order of the pairs
-    (two-pair SC paths, user 2026-11-15). One pair gives exactly perturbed_structure."""
+    (two-pair SC paths, user 2026-11-15). One pair gives exactly perturbed_structure.
+    ``signs`` (one per pair, +1 push / -1 pull; default ``sign`` for all): the three-center
+    push-pull start (docs/DESIGN_LINE2_NETWORK_AND_KINETICS_2026-12-15.md §1.1)."""
     x0 = np.asarray(positions, float)
     n = len(x0)
     _, d0 = ratios(numbers, x0)
     target = d0.copy()
     w = np.ones((n, n))
-    for k, l in pairs:  # noqa: E741
-        target[k, l] = target[l, k] = d0[k, l] * (1.0 - sign * fraction)
+    signs = [sign] * len(pairs) if signs is None else list(signs)
+    if len(signs) != len(pairs):
+        raise ValueError(f"{len(signs)} signs for {len(pairs)} pairs")
+    for (k, l), sg in zip(pairs, signs):  # noqa: E741
+        target[k, l] = target[l, k] = d0[k, l] * (1.0 - sg * fraction)
         w[k, l] = w[l, k] = _KL_WEIGHT
     iu = np.triu_indices(n, 1)
 
@@ -158,3 +163,53 @@ def two_contact_combos(atoms, config, ratio_max=PAIR_RATIO_MAX):
             seen.add(key)
             out.append((p, q))
     return out
+
+
+def three_center_pushpull(atoms, config, ratio_max=PAIR_RATIO_MAX):
+    """Three-center push-pull candidates a...b-c (docs/DESIGN_LINE2_NETWORK_AND_KINETICS_
+    2026-12-15.md §1.1): push = a non-bonded contact (i, j) with r/(R_i+R_j) <= ratio_max;
+    pull = an existing bond (b, c) with b in {i, j} and c not in {i, j}. Bonds by the
+    edges_of rule (bond_scale). One (push, pull) per symmetry orbit under the structure's
+    bond-graph automorphisms (as candidate_pairs). No chemical filter.
+
+    Returns (push, pull) tuples, push = (i, j) with i < j, pull = (b, c); heavy-only
+    combinations (no H among i, j, c) first, then those with H, each class in enumeration
+    order (the runner shuffles within a class)."""
+    from prrs.chemistry import automorphisms
+
+    from .afir_batch import edges_of
+
+    rr, _ = ratios(atoms.numbers, atoms.positions)
+    n = len(atoms)
+    bonded = {tuple(e) for e in edges_of(atoms.numbers, atoms.positions, config.bond_scale)}
+    nbr = {i: set() for i in range(n)}
+    for i, j in bonded:
+        nbr[i].add(j)
+        nbr[j].add(i)
+    group, _ = automorphisms(
+        atoms, config.bond_scale, config.active_atoms, config.automorphism_limit
+    )
+    group = [np.asarray(g) for g in group] or [np.arange(n)]
+
+    def canon(push, pull, g):
+        p = tuple(sorted((int(g[push[0]]), int(g[push[1]]))))
+        return p, (int(g[pull[0]]), int(g[pull[1]]))
+
+    seen, heavy, light = set(), [], []
+    for i in range(n):
+        for j in range(i + 1, n):
+            if rr[i, j] > ratio_max or (i, j) in bonded:
+                continue
+            for b in (i, j):
+                for c in sorted(nbr[b] - {i, j}):
+                    key = min(canon((i, j), (b, c), g) for g in group)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    item = ((i, j), (b, c))
+                    if 1 in (int(atoms.numbers[i]), int(atoms.numbers[j]),
+                             int(atoms.numbers[c])):  # fmt: skip
+                        light.append(item)
+                    else:
+                        heavy.append(item)
+    return heavy + light

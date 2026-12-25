@@ -104,11 +104,56 @@ def climb_batch(template, starts, taus, evaluate, ledger, task, *, max_step_A=0.
     return out
 
 
+def widen_same_basin(results, path_graphs, descend, wide_step):
+    """Flat-ridge remedy (docs/DESIGN_LINE2_NETWORK_AND_KINETICS_2026-12-15.md §1.5; off
+    unless locate_windows gets ``wide_side_step``). ``results``: (path index, ci dict, tau,
+    sides) per converged climb. A candidate is retried only when both narrow sides
+    converged to the SAME bond graph and that graph is neither the path's start nor its
+    end graph (``path_graphs[i]`` = (start, end) as frozensets of (i, j)); then one more
+    E/F descent from x -/+ wide_step tau (``descend(starts)`` -> minimize-like results).
+    Returns {row: (wide sides, used)}: used = True when the wide sides reached two
+    different bond graphs (they replace the narrow sides), else the narrow sides stay."""
+
+    def g(r):
+        return frozenset(tuple(map(int, e)) for e in r.edges)
+
+    rows = []
+    for row, (i, ci, tau, sd) in enumerate(results):
+        if sd is None or not all(q.converged for q in sd) or g(sd[0]) != g(sd[1]):
+            continue
+        if g(sd[0]) in path_graphs[i]:
+            continue
+        rows.append(row)
+    if not rows:
+        return {}
+    starts = []
+    for row in rows:
+        _, ci, tau, _ = results[row]
+        t = np.asarray(tau, float) / np.linalg.norm(tau)
+        starts += [ci["ci_positions"] - wide_step * t, ci["ci_positions"] + wide_step * t]
+    wide = descend(starts)
+    out = {}
+    for q, row in enumerate(rows):
+        w = wide[2 * q : 2 * q + 2]
+        used = all(r.converged for r in w) and g(w[0]) != g(w[1])
+        out[row] = (w, used)
+    return out
+
+
 def locate_windows(template, paths, evaluate, config, ledger, task, *, nodes=20, k=10, m=16,
-                   s=20, ci_fmax=0.01, ci_steps=2000, side_step=0.05, ceiling_rise=3.0):  # fmt: skip
+                   s=20, ci_fmax=0.01, ci_steps=2000, side_step=0.05, ceiling_rise=3.0,
+                   wide_side_step=None, keep_frames=False, retry_nodes=0):  # fmt: skip
     """``paths``: dicts with frames (positions array), frame_energies, start / end
     (positions, energy_eV). Returns, per path, a list of window results: window, jump,
-    ci (climb dict), sides (two minimize results or None)."""
+    ci (climb dict), sides (two minimize results or None).
+    Options (2026-12-15, network line; both off by default = the frozen AFIR-W1 behaviour):
+    ``wide_side_step`` (e.g. 0.20 A): widen_same_basin on the converged candidates, adds
+    side_step_used (and sides_narrow when the wide sides replaced them); ``keep_frames``:
+    adds window_frames (the M window String nodes after S iterations); ``retry_nodes`` (2026-12-16,
+    network line: on b09 three-center push-pull paths 28 / 34 windows climbed above the
+    ceiling): a climb that ends above_ceiling is retried from the next ``retry_nodes``
+    highest interior window nodes (tangent at that node), in one batch; the first converged
+    retry replaces it (ci gets retry_node)."""
     out = [[] for _ in paths]
     if not paths:
         return out
@@ -137,6 +182,21 @@ def locate_windows(template, paths, evaluate, config, ledger, task, *, nodes=20,
         ceil.append(paths[i]["start"]["energy_eV"] + ceiling_rise)
     cis = climb_batch(template, starts, taus, evaluate, ledger, f"{task}|climb",
                       ci_fmax=ci_fmax, ci_steps=ci_steps, ceiling_eV=np.array(ceil))  # fmt: skip
+    if retry_nodes:
+        extra = []
+        for r, c in enumerate(cis):
+            if c["ci_status"] == "above_ceiling":
+                order = np.argsort(-np.asarray(we[r]))
+                extra += [(r, int(q) + 1) for q in order[1 : 1 + retry_nodes]]
+        if extra:
+            cx = climb_batch(template, [wxs[r][q] for r, q in extra],
+                             [tangent(wxs[r], q) for r, q in extra], evaluate, ledger,
+                             f"{task}|climb_retry", ci_fmax=ci_fmax, ci_steps=ci_steps,
+                             ceiling_eV=np.array([ceil[r] for r, _ in extra]))  # fmt: skip
+            for (r, q), c in zip(extra, cx):
+                if cis[r]["ci_status"] != "converged" and c["ci_status"] == "converged":
+                    c["retry_node"] = q
+                    cis[r], taus[r] = c, tangent(wxs[r], q)
     conv = [r for r, c in enumerate(cis) if c["ci_status"] == "converged"]
     side_starts = []
     for r in conv:
@@ -146,10 +206,34 @@ def locate_windows(template, paths, evaluate, config, ledger, task, *, nodes=20,
     sides = (minimize(template, side_starts, evaluate, config, ledger, f"{task}|sides",
                       fmax=config.quench_fmax_eV_A, max_steps=2000)
              if side_starts else [])  # fmt: skip
+    side_of = {r: sides[2 * q : 2 * q + 2] for q, r in enumerate(conv)}
+    wide = {}
+    if wide_side_step is not None and conv:
+        graphs = []
+        for p in paths:
+            graphs.append(tuple(
+                frozenset(tuple(e) for e in edges_of(template.numbers, p[key]["positions"],
+                                                     config.bond_scale))
+                for key in ("start", "end")))  # fmt: skip
+        res = widen_same_basin(
+            [(wins[r][0], cis[r], taus[r], side_of[r]) for r in conv], graphs,
+            lambda st: minimize(template, st, evaluate, config, ledger, f"{task}|sides_wide",
+                                fmax=config.quench_fmax_eV_A, max_steps=2000),
+            wide_side_step,
+        )  # fmt: skip
+        wide = {conv[row]: v for row, v in res.items()}
     for r, ((i, lo, hi, j), ci) in enumerate(zip(wins, cis)):
-        sd = None
-        if r in conv:
-            q = conv.index(r)
-            sd = sides[2 * q : 2 * q + 2]
-        out[i].append({"window": [lo, hi], "jump": j, "ci": ci, "sides": sd})
+        sd = side_of.get(r)
+        rec = {"window": [lo, hi], "jump": j, "ci": ci, "sides": sd}
+        if wide_side_step is not None and sd is not None:
+            rec["side_step_used"] = side_step
+            if r in wide:
+                w, used = wide[r]
+                if used:
+                    rec.update(sides=w, sides_narrow=sd, side_step_used=wide_side_step)
+                else:
+                    rec["sides_wide"] = w
+        if keep_frames:
+            rec["window_frames"] = wxs[r]
+        out[i].append(rec)
     return out

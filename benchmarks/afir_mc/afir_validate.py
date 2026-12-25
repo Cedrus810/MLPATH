@@ -9,7 +9,15 @@ the cumulative spend at the end of the wave that produced it (an upper bound: th
 records spend per wave). Also: distinct TS candidates (any order), distinct connected
 reaction events.
 
-    python afir_validate.py OUT_JSON RUN_DIR:SYSTEM:SEEDTAG [...]
+    python afir_validate.py OUT_JSON RUN_DIR:SYSTEM:SEEDTAG [...] [--hessian analytic|cd]
+
+2026-12-07 (user: 「解析 Hessian 先切」「只进事后验证」「把当前 afir_validate.py 漏读的
+rwave_*.json 一并补上」): saddle order by default from the analytic Hessian of the
+fast_macepolar JAX port (float32; tips T3: same order per candidate on two GPUs and in
+float64) with confirm_minimum's criterion (mass-weighted, rigid-body basis projected out,
+eigenvalue < -minimum_check_eigenvalue_tol of the validation config counts as negative);
+--hessian cd = the central-difference confirm_minimum used before (reproduces old reports).
+Waves are read in runner order wave_* (single), rwave_* (reflow), dwave_* (double).
 """
 
 import json
@@ -38,10 +46,41 @@ V15 = ROOT / "benchmarks/explore_d2/results/2026-11-13/v15_validate.json"
 SEED = 20261114
 
 
+def analytic_order(ev, a, tol):
+    """confirm_minimum's order criterion on the analytic float32 Hessian."""
+    from prrs.runner import _trivial_modes
+
+    h = ev.hessian(a, dtype="float32")
+    masses = a.get_masses()
+    root = np.sqrt(np.repeat(masses, 3))
+    mw = h / np.outer(root, root)
+    basis = _trivial_modes(a.positions, masses)
+    proj = np.eye(mw.shape[0]) - basis.T @ basis
+    w = np.linalg.eigvalsh(proj @ mw @ proj)
+    internal = np.sort(w[np.argsort(np.abs(w))[len(basis) :]])
+    return {"saddle_order": int((internal < -tol).sum()), "reason": None,
+            "lowest_mw": [float(q) for q in internal[:3]]}  # fmt: skip
+
+
 def main():
-    out = Path(sys.argv[1])
-    specs = [a.split(":") for a in sys.argv[2:]]
+    argv = sys.argv[1:]
+    hessian = "analytic"
+    if "--hessian" in argv:
+        i = argv.index("--hessian")
+        hessian = argv[i + 1]
+        del argv[i : i + 2]
+    if hessian not in ("analytic", "cd"):
+        raise SystemExit("--hessian analytic|cd")
+    out = Path(argv[0])
+    specs = [a.split(":") for a in argv[1:]]
     v15 = json.loads(V15.read_text())
+    jev = None
+    if hessian == "analytic":
+        # the JAX evaluator must exist before torch initialises CUDA (DONE_LOG 2026-12-05)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from run_mc_afir_batch import make_evaluator
+
+        jev = make_evaluator(None, "jax")
     calc = polar1("cuda", "float32")
     ledger = Ledger(out.with_suffix(".ledger.jsonl"), arm="V", replay=False)
     factory = view_factory(calc, ledger)
@@ -71,18 +110,20 @@ def main():
                 nm = p.parent.name if p.name == "geometry.extxyz" else p.stem
                 refs.append({"name": nm, "atoms": atoms_at(read(p).positions)})
         else:
-            for k, ev in enumerate(e2e.hc_connected(sysspec["ref_events"])):
-                refs.append({"name": f"b05_event{k}", "atoms": atoms_at(ev["positions"])})
+            for k, ref_ev in enumerate(e2e.hc_connected(sysspec["ref_events"])):
+                refs.append({"name": f"b05_event{k}", "atoms": atoms_at(ref_ev["positions"])})
         for r in refs:
             r["energy"] = float(r["atoms"].get_potential_energy())
             r["group"] = match_group(r["atoms"], d2run, config)
         ts_rows, events = [], {}
-        layer_events = {"single": set(), "double": set()}
-        # single-pair waves, then the two-pair layer (dwave_*, 2026-11-15); spent_total is
-        # cumulative over both, so costs stay comparable
-        waves = [("single", f) for f in sorted(set(run.glob("wave_*.json")))] + [
-            ("double", f) for f in sorted(set(run.glob("dwave_*.json")))
-        ]
+        layer_events = {"single": set(), "reflow": set(), "double": set()}
+        # single-pair waves, the conformer reflow (rwave_*, 2026-11-26), then the two-pair
+        # layer (dwave_*, 2026-11-15); spent_total is cumulative, so costs stay comparable
+        waves = (
+            [("single", f) for f in sorted(set(run.glob("wave_*.json")))]
+            + [("reflow", f) for f in sorted(set(run.glob("rwave_*.json")))]
+            + [("double", f) for f in sorted(set(run.glob("dwave_*.json")))]
+        )
         for layer, wf in waves:
             wave = json.loads(wf.read_text())
             cost = wave["spent_total"]
@@ -98,7 +139,10 @@ def main():
                     with ledger.segment(
                         task=f"{name}|{tag}|{path['k']}", stage="hessian"
                     ) as seg:
-                        _, chk = confirm_minimum(a, factory, config, SEED)
+                        if jev is not None:
+                            chk = analytic_order(jev, a, config.minimum_check_eigenvalue_tol)
+                        else:
+                            _, chk = confirm_minimum(a, factory, config, SEED)
                         seg.outcome = str(chk.get("saddle_order", chk.get("reason")))
                     plain = mirror = None
                     near = []
@@ -124,7 +168,8 @@ def main():
                         "path": path["k"], "label": path.get("label"), "cost": cost,
                         "layer": layer,
                         "energy_eV": e, "order": chk.get("saddle_order"),
-                        "order_reason": chk.get("reason"), "match": plain,
+                        "order_reason": chk.get("reason"), "order_source": hessian,
+                        "lowest_mw": chk.get("lowest_mw"), "match": plain,
                         "mirror_match": None if plain else mirror,
                         "nearest_ref": {"name": best[2], "rmsd_A": best[0], "dE_eV": best[1]},
                         "link": (t.get("link") or {}).get("status"),
@@ -164,8 +209,12 @@ def main():
         report[f"{name}_{tag}"] = {
             "run": str(run), "B_star_d2_v15": b_star, "spent": spent,
             "events_single_layer": len(layer_events["single"]),
+            "events_reflow_layer": len(layer_events["reflow"]),
             "events_double_layer": len(layer_events["double"]),
-            "events_only_double_layer": len(layer_events["double"] - layer_events["single"]),
+            "events_only_double_layer": len(
+                layer_events["double"] - layer_events["single"] - layer_events["reflow"]
+            ),
+            "hessian": hessian,
             "references": [r["name"] for r in refs],
             "first_hit": first, "R": R, "first_hit_mirror_allowed": first_m, "R_mirror_allowed": R_m,
             "d2_v15_first_hit": v15[name][tag]["first_hit"], "d2_v15_R": v15[name][tag]["R"],

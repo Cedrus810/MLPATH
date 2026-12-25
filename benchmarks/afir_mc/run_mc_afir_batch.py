@@ -194,6 +194,11 @@ def parse():
     # + HF kernel (the 11-15 rules, kept as the control arm; runs before 11-26 used it, so
     # reproduce or resume them with --locator hf). String iterations: --window-k.
     ap.add_argument("--locator", choices=("hf", "window"), default="window")
+    # 2026-12-05 (user "做起来"): batch E/F backend for the search. torch = mace-torch
+    # MACEBatchEvaluator (all runs before 12-05); jax = fast_macepolar JaxBatchEvaluator (same
+    # POLAR-1-M weights, float32; differs from torch at the float32 rounding level, <= 2e-3
+    # eV, fast_macepolar docs/STATUS.md). Preparation and the input energy stay on torch.
+    ap.add_argument("--evaluator", choices=("torch", "jax", "jax_fast"), default="torch")
     ap.add_argument("--window-k", type=int, default=10)
     # 2026-11-26 (docs/PLAN_FREEZE_AND_HELDOUT_2026-11-26.md §2; user "做起来"); defaults =
     # the rules before. D1: two intra-fragment pairs (XX) only on the first complex node.
@@ -205,6 +210,13 @@ def parse():
     # input conformer in --reflow random orientations each (0 = off); their nodes push
     # inter-fragment single pairs (layer "r") and II / IX two-pair items.
     ap.add_argument("--reflow", type=int, default=0)
+    # W2-a (2026-12-07, docs/DESIGN_DRAFT_W2_2026-12-07.md §2 / §5; user 「做 W2，先上
+    # W2-a，每个新构象摆 32 个朝向」): before the reflow, each fragment alone (as relaxed by
+    # prepare) gets the single-pair layer on its intramolecular pairs; end minima that kept
+    # its bond graph enter the reflow library first (source "monomer:<pair>"), then the
+    # conformers of the complex's single-pair waves as before. Needs --reflow > 0 and two
+    # fragments; 0 = off (W1).
+    ap.add_argument("--monomer-lib", type=int, choices=(0, 1), default=0)
     return ap.parse_args()
 
 
@@ -229,7 +241,66 @@ def peak_rmsd(numbers, x, y, config):
     return best
 
 
-def reflow_poses(atoms, frags, confs, config, out, args):
+def monomer_conformers(atoms, frags, confs, config, out, args, batch, settings, system):
+    """W2-a pre-scan (see --monomer-lib): per fragment, AFIR single-pair paths on its
+    intramolecular candidate pairs (candidate_pairs, perturbed_structure with the runner's
+    seed rule, push_coordinate --sc-coord, the run's PathSettings), E/F-minimised ends; ends
+    that kept the fragment's bond graph are returned as (positions, source) per fragment.
+    Cached in monomer_lib.json (resume); forwards in monomer.ledger.jsonl (in the budget)."""
+    from dataclasses import replace
+
+    from ase import Atoms
+
+    cache = out / "monomer_lib.json"
+    if cache.exists():
+        rec = json.loads(cache.read_text())
+        return [
+            [(np.asarray(x, float), src) for x, src in fr["ends"]] for fr in rec["fragments"]
+        ]
+    cfg = replace(config, active_atoms=None)  # fragment indices, not the complex's
+    led = Ledger(out / "monomer.ledger.jsonl", arm="AFIR", replay=False)
+    result, record = [], []
+    for fi, (f, c) in enumerate(zip(frags, confs)):
+        idx = list(f.atoms)
+        sub = Atoms(numbers=atoms.numbers[idx], positions=np.asarray(c.positions, float))
+        state = system.fragment_states[f.key.split("|", 1)[0]]
+        sub.info.update(charge=int(state["charge"]), spin=int(state["multiplicity"]))
+        g0 = {
+            tuple(sorted(map(int, e)))
+            for e in edges_of(sub.numbers, sub.positions, cfg.bond_scale)
+        }
+        starts, coords, labels = [], [], []
+        for i, j in candidate_pairs(sub, cfg):
+            px = perturbed_structure(sub.numbers, sub.positions, i, j, sign=+1,
+                                     seed=args.seed + i * 97 + j)  # fmt: skip
+            try:
+                a_grp, b_grp = sc_fragments(sub.numbers, px, i, j)
+            except ValueError:
+                continue
+            starts.append(px)
+            coords.append(push_coordinate(sub.numbers, i, j, a_grp, b_grp, px, args.sc_coord))
+            labels.append(f"{i}-{j}")
+        paths = (
+            run_paths(sub, starts, coords, batch, cfg, settings, led, f"mono|{fi}")
+            if starts
+            else []
+        )
+        ends = minimize(sub, [p.frames[-1]["positions"] for p in paths], batch, cfg, led,
+                        f"mono|{fi}|ends", fmax=cfg.quench_fmax_eV_A, max_steps=1000) if paths else []  # fmt: skip
+        keep = []
+        for lab, p, m in zip(labels, paths, ends):
+            if m.converged and {tuple(sorted(map(int, e))) for e in m.edges} == g0:
+                keep.append((np.asarray(m.positions, float), f"monomer:{lab}"))
+        result.append(keep)
+        record.append({"fragment": fi, "key": f.key, "paths": len(paths),
+                       "statuses": dict(__import__("collections").Counter(p.status for p in paths)),
+                       "ends": [[x.tolist(), src] for x, src in keep]})  # fmt: skip
+    led.close()
+    cache.write_text(json.dumps({"forwards": led.spent, "fragments": record}) + "\n")
+    return result
+
+
+def reflow_poses(atoms, frags, confs, config, out, args, extra=None):
     """Conformer reflow, one layer (2026-11-26, PLAN_FREEZE_AND_HELDOUT §2.3). Reads the
     finished single-pair waves; an end MIN that converged with the node's bond graph gives
     each fragment a candidate conformer; one is new when its symmetric RMSD (fragment
@@ -251,6 +322,24 @@ def reflow_poses(atoms, frags, confs, config, out, args):
         g, _ = automorphisms(sub, config.bond_scale)
         groups.append((sub.numbers, [np.asarray(x) for x in g] or [np.arange(len(sub))]))
     new = [[] for _ in frags]
+
+    def offer(fi, f, x, src):
+        nums, g = groups[fi]
+        a = Atoms(numbers=nums, positions=x)
+        best = float("inf")
+        for _, pos, _ in lib[fi]:
+            for sign in (1.0, -1.0):
+                b = Atoms(numbers=nums, positions=sign * pos)
+                best = min(best, symmetric_rmsd(a, b, g))
+        if best > config.basin_rmsd_A:
+            cid = f"f{f.ordinal}|{f.key}:R{len(new[fi])}"
+            lib[fi].append((cid, a.positions.copy(), src))
+            new[fi].append(Conformer(cid, f.key, f.atoms, a.positions.copy(), (), "qualified"))
+
+    # W2-a (--monomer-lib): conformers of the isolated-fragment pre-scan enter first
+    for fi, f in enumerate(frags):
+        for x, src in (extra or [[] for _ in frags])[fi]:
+            offer(fi, f, np.asarray(x, float), src)
     names = sorted(
         n for n in set(os.listdir(out)) if n.startswith("wave_") and n.endswith(".json")
     )
@@ -261,19 +350,7 @@ def reflow_poses(atoms, frags, confs, config, out, args):
                 continue
             x = np.asarray(en["positions"], float)
             for fi, f in enumerate(frags):
-                nums, g = groups[fi]
-                a = Atoms(numbers=nums, positions=x[list(f.atoms)])
-                best = float("inf")
-                for _, pos, _ in lib[fi]:
-                    for sign in (1.0, -1.0):
-                        b = Atoms(numbers=nums, positions=sign * pos)
-                        best = min(best, symmetric_rmsd(a, b, g))
-                if best > config.basin_rmsd_A:
-                    cid = f"f{f.ordinal}|{f.key}:R{len(new[fi])}"
-                    lib[fi].append((cid, a.positions.copy(), r["label"]))
-                    new[fi].append(
-                        Conformer(cid, f.key, f.atoms, a.positions.copy(), (), "qualified")
-                    )
+                offer(fi, f, x[list(f.atoms)], r["label"])
     poses = []
     for fi, conf_list in enumerate(new):
         for c in conf_list:
@@ -851,12 +928,32 @@ def sc_items(atoms, poses, config, batch, out, args, doubles=None, double_filter
                    "double_paths": n_double}  # fmt: skip
 
 
+FAST_MACEPOLAR = Path(os.environ.get("FAST_MACEPOLAR_DIR", str(Path.home() / "fast_macepolar")))
+
+
+def make_evaluator(calc, kind):
+    if kind == "torch":
+        return MACEBatchEvaluator(calc)
+    if str(FAST_MACEPOLAR) not in sys.path:
+        sys.path.insert(0, str(FAST_MACEPOLAR))
+    if kind == "jax_fast":  # 2026-12-24: disjoint-graph batch path, same interface and weights
+        from fast_macepolar.batch_fast import FastBatchEvaluator
+
+        return FastBatchEvaluator(str(FAST_MACEPOLAR / "artifacts/polar1m"))
+    from fast_macepolar.batch_jax import JaxBatchEvaluator
+
+    return JaxBatchEvaluator(str(FAST_MACEPOLAR / "artifacts/polar1m"), dtype="float32")
+
+
 def main():
     args = parse()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     system = SYSTEMS[args.system]
     config = make_config(system)
+    # the JAX evaluator must initialise CUDA before torch does: building it after polar1()
+    # segfaults (2026-12-05, reproduced on 180 and 181; JAX first, then torch, works)
+    jax_batch = None if args.evaluator == "torch" else make_evaluator(None, args.evaluator)
     t0 = time.monotonic()
     calc = polar1("cuda", "float32")
     load_s = time.monotonic() - t0
@@ -885,7 +982,7 @@ def main():
     else:
         poses = [p for p in sample_poses(atoms, frags, confs[0], confs[1], [args.shell],
                                          args.max_paths, args.seed) if p.status == "placed"]  # fmt: skip
-    batch = MACEBatchEvaluator(calc)
+    batch = jax_batch if jax_batch is not None else MACEBatchEvaluator(calc)
     if args.mode == "mc":
         items = [
             {"k": k, "label": p.pose_id, "start": p.positions,
@@ -985,7 +1082,9 @@ def main():
     waves = run_layer(items, "", single)
     r_waves = 0
     if args.mode == "sc" and args.reflow > 0 and len(frags) == 2:
-        r_poses, lib = reflow_poses(atoms, frags, confs, config, out, args)
+        extra = (monomer_conformers(atoms, frags, confs, config, out, args, batch, settings, system)
+                 if args.monomer_lib else None)  # fmt: skip
+        r_poses, lib = reflow_poses(atoms, frags, confs, config, out, args, extra)
         r_doubles = [] if doubles is not None else None
         r_items, r_info = sc_items(
             atoms, r_poses, config, batch, out, args, r_doubles, node_prefix="r",
@@ -1005,6 +1104,8 @@ def main():
                "double_events": sorted(double), "double_new_events": sorted(double - single),
                "forwards_single_layer": layer_forwards(""), "forwards_reflow_layer": layer_forwards("r"),
                "forwards_double_layer": layer_forwards("d"),
+               "forwards_monomer_lib": sum(sum(r["forwards"] for r in tally(f).values())
+                                           for f in sorted(set(out.glob("monomer.ledger.jsonl")))),
                "forwards_total": spent_total(out), "wall_s": time.monotonic() - t0}  # fmt: skip
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary), flush=True)

@@ -1,0 +1,8 @@
+6
+Properties=species:S:1:pos:R:3 charge=0 spin=1 rgd1_record=MR_632596_2 rgd1_side=RG smiles=O=C1OC(=O)O1 inchikey=IUPJSFOHUQGEDR-UHFFFAOYSA-N pbc="F F F"
+C       -0.91614000       0.06592000       0.01229000
+C        0.91571000      -0.06609000      -0.01232000
+O        0.06759000       0.85618000       0.45431000
+O       -0.06802000      -0.85635000      -0.45433000
+O       -2.11900000       0.15260000       0.02844000
+O        2.11857000      -0.15276000      -0.02848000

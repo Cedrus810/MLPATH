@@ -1,0 +1,74 @@
+[
+ {
+  "name": "h21",
+  "slot": "H2",
+  "smiles": "O=C1OC(=O)O1",
+  "inchikey": "IUPJSFOHUQGEDR-UHFFFAOYSA-N",
+  "record": "MR_632596_2",
+  "side": "RG",
+  "formula": "C2O4",
+  "n_atoms": 6,
+  "symbols": "CCOOOO",
+  "path": "benchmarks/heldout_rgd1/inputs/h21.extxyz"
+ },
+ {
+  "name": "h22",
+  "slot": "H2",
+  "smiles": "[O]C12OC1([O])O2",
+  "inchikey": "LUDWIQMUCXOAHN-UHFFFAOYSA-N",
+  "record": "MR_632596_0",
+  "side": "RG",
+  "formula": "C2O4",
+  "n_atoms": 6,
+  "symbols": "CCOOOO",
+  "path": "benchmarks/heldout_rgd1/inputs/h22.extxyz"
+ },
+ {
+  "name": "h23",
+  "slot": "H2",
+  "smiles": "OC(O)=C1OO1",
+  "inchikey": "BGZXDAKDGVIYFF-UHFFFAOYSA-N",
+  "record": "MR_176550_0",
+  "side": "PG",
+  "formula": "C2H2O4",
+  "n_atoms": 8,
+  "symbols": "CCOOOOHH",
+  "path": "benchmarks/heldout_rgd1/inputs/h23.extxyz"
+ },
+ {
+  "name": "h31",
+  "slot": "H3",
+  "smiles": "O=C(O)C1OO1",
+  "inchikey": "DQDIOSJFAJICLS-UHFFFAOYSA-N",
+  "record": "MR_298574_1",
+  "side": "PG",
+  "formula": "C2H2O4",
+  "n_atoms": 8,
+  "symbols": "CCOOOOHH",
+  "path": "benchmarks/heldout_rgd1/inputs/h31.extxyz"
+ },
+ {
+  "name": "h32",
+  "slot": "H3",
+  "smiles": "O=COOOO",
+  "inchikey": "HJZVPBWBPZFCST-UHFFFAOYSA-N",
+  "record": "MR_407434_2",
+  "side": "RG",
+  "formula": "CH2O5",
+  "n_atoms": 8,
+  "symbols": "COOOOOHH",
+  "path": "benchmarks/heldout_rgd1/inputs/h32.extxyz"
+ },
+ {
+  "name": "h33",
+  "slot": "H3",
+  "smiles": "O=C=CC=C=O",
+  "inchikey": "IBHMKHMMZPPEQT-UHFFFAOYSA-N",
+  "record": "MR_466673_0",
+  "side": "RG",
+  "formula": "C4H2O2",
+  "n_atoms": 8,
+  "symbols": "CCCCOOHH",
+  "path": "benchmarks/heldout_rgd1/inputs/h33.extxyz"
+ }
+]

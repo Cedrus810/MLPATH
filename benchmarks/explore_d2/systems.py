@@ -115,6 +115,19 @@ SYSTEMS = {
         hs_bracket=None,
         note="malonaldehyde enol (RDKit ETKDG + MMFF), unimolecular smoke of the AFIR runner",
     ),
+    # s02 (2026-12-02): as s01 but the planar O-H...O enol of runs/p1_malonaldehyde/input.extxyz,
+    # so that the unimolecular smoke reaches the locator (s01 never did: DONE_LOG 11-26).
+    # Smoke only, not a benchmark, no reference (b01 is a development identity).
+    "s02": System(
+        name="s02",
+        input_path=ROOT / "benchmarks/afir_mc/inputs/s02_malonaldehyde_hbond.extxyz",
+        charge=0,
+        multiplicity=1,
+        fragment_states={"C3H4O2": {"charge": 0, "multiplicity": 1}},
+        hf=None,
+        hs_bracket=None,
+        note="malonaldehyde H-bonded enol (P1 input), unimolecular locator smoke",
+    ),
     # b09 (docs/B09_DISTANCE_2026-11-20.md §5 A; user 2026-11-20 "180跑"): AFIR runner only.
     # The AFIR runner uses the global HF_V15 / HS_BRACKET_V15, so no per-system HF values are
     # measured here (None: run_d2.py refuses options that need them).
@@ -134,3 +147,54 @@ SYSTEMS = {
         "benchmarks/carbene_ambimodal/build_b09_afir_input.py",
     ),
 }
+
+# 2026-12-06 tip tests (user "给你对话留的 一大堆tips和开脑洞都可以试试"): tests only, not
+# benchmarks, no reference. Inputs from benchmarks/afir_mc/build_tips_inputs.py: the isolated
+# fragments of N1 / b09 (T1, conformer pre-scan) and the lowest pure (2+1) end minimum of the
+# W1 b09 runs (T4, expansion from the product; b09 atom order).
+for _key, _file, _formula, _note in (
+    ("t_n1_cpd", "tips_n1_C5H6.extxyz", "C5H6", "N1 cyclopentadiene, isolated"),
+    ("t_n1_acr", "tips_n1_C3H4O.extxyz", "C3H4O", "N1 acrolein, isolated"),
+    ("t_b09_ald", "tips_b09_C7H10O.extxyz", "C7H10O", "b09 cyclohexene carbaldehyde, isolated"),
+    ("t_b09_carb", "tips_b09_C3H6O2.extxyz", "C3H6O2", "b09 dimethoxycarbene, isolated"),
+    ("t_b09_p21", "tips_b09_p21.extxyz", "C10H16O3", "b09 (2+1) product minimum (W1 sB)"),
+):
+    SYSTEMS[_key] = System(
+        name=_key,
+        input_path=ROOT / "benchmarks/afir_mc/inputs" / _file,
+        charge=0,
+        multiplicity=1,
+        fragment_states={_formula: {"charge": 0, "multiplicity": 1}},
+        hf=None,
+        hs_bracket=None,
+        note=f"tip test 2026-12-06: {_note}",
+    )
+
+# 2026-12-06 brainstorm B3 (user "我缺算力先试试开脑洞行不行"): N1 with the s-cis acrolein of
+# the isolated-monomer pre-scan (benchmarks/afir_mc/build_brainstorm_inputs.py). Test only.
+SYSTEMS["t_n1_scis"] = System(
+    name="t_n1_scis",
+    input_path=ROOT / "benchmarks/afir_mc/inputs/brainstorm_n1_scis.extxyz",
+    charge=0,
+    multiplicity=1,
+    fragment_states=SYSTEMS["n1"].fragment_states,
+    hf=None,
+    hs_bracket=None,
+    note="brainstorm 2026-12-06: N1 with s-cis acrolein from the monomer pre-scan",
+)
+
+# 2026-12-22 held-out slots H2 / H3 (PLAN_FREEZE_AND_HELDOUT §3.1, selection rule v2; user
+# "要大卡 的 赶快跑"): reactant geometry only (benchmarks/heldout_rgd1/build_heldout_inputs.py);
+# products and TS records stay in benchmarks/heldout_rgd1/scoring/. Run with AFIR-W2a only.
+for _key, _formula in (("h21", "C2O4"), ("h22", "C2O4"), ("h23", "C2H2O4"),
+                       ("h31", "C2H2O4"), ("h32", "CH2O5"), ("h33", "C4H2O2")):  # fmt: skip
+    SYSTEMS[_key] = System(
+        name=_key,
+        input_path=ROOT / "benchmarks/heldout_rgd1/inputs" / f"{_key}.extxyz",
+        charge=0,
+        multiplicity=1,
+        fragment_states={_formula: {"charge": 0, "multiplicity": 1}},
+        hf=None,
+        hs_bracket=None,
+        note="RGD1 held-out, registered 2026-12-02 (shortlist_v2_heavy6-10.json)",
+    )

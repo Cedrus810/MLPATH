@@ -1,0 +1,730 @@
+{
+ "source": "RGD1 Zenodo 7860446 (2023-04-24), RGD1CHNO_AMsmiles.csv + DFT_reaction_info.csv",
+ "heavy_range": [
+  6,
+  10
+ ],
+ "counts": {
+  "records": 176898,
+  "reactant_identities_single_connected": 112594,
+  "step2_cho": 13165,
+  "step2_charge0": 13165,
+  "step2_size": 12290
+ },
+ "excluded_development": [
+  {
+   "inchikey": "ZTHWSXBXEILDKD-IHWYPQMZSA-N",
+   "smiles": "CC(=O)/C=C\\O",
+   "reason": "development"
+  },
+  {
+   "inchikey": "GMSHJLUJOABYOM-OWOJBTEDSA-N",
+   "smiles": "O=C/C=C/O",
+   "reason": "development"
+  },
+  {
+   "inchikey": "GMSHJLUJOABYOM-UPHRSURJSA-N",
+   "smiles": "O=C/C=C\\O",
+   "reason": "development"
+  },
+  {
+   "inchikey": "MRAJDYPEXQBSLZ-DUXPYHPUSA-N",
+   "smiles": "C/C(O)=C\\C=O",
+   "reason": "development"
+  },
+  {
+   "inchikey": "MRAJDYPEXQBSLZ-RQOWECAXSA-N",
+   "smiles": "C/C(O)=C/C=O",
+   "reason": "development"
+  },
+  {
+   "inchikey": "ZTHWSXBXEILDKD-NSCUHMNNSA-N",
+   "smiles": "CC(=O)/C=C/O",
+   "reason": "development"
+  }
+ ],
+ "H1_pool": 1392,
+ "H1": {
+  "registered": [
+   {
+    "inchikey": "VEQDQANXSPSDJD-UHFFFAOYSA-N",
+    "smiles": "[O-]/[O+]=C(/O)OO",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_190935_0",
+    "events": [
+     {
+      "product": "O=C(O)OOO",
+      "records": [
+       {
+        "record": "MR_190935_0",
+        "direction": "reverse",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 4,
+        "DE_F_kcal": 25.07552750000329,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "BEKFZMITRGBPCF-UHFFFAOYSA-N",
+    "smiles": "OC(O)=C(O)O",
+    "heavy": 6,
+    "atoms": 10,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_63173_0",
+    "events": [
+     {
+      "product": "O=C(O)C(O)O",
+      "records": [
+       {
+        "record": "MR_63173_0",
+        "direction": "reverse",
+        "h_change": true,
+        "heavy_change": false,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 31.78538499996975,
+        "type": "Intended"
+       },
+       {
+        "record": "MR_63173_1",
+        "direction": "reverse",
+        "h_change": true,
+        "heavy_change": false,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 36.49163500000114,
+        "type": "Intended"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": false
+     }
+    ]
+   },
+   {
+    "inchikey": "BKDYPNZJRPEUEI-UHFFFAOYSA-N",
+    "smiles": "C#CC(O)C#C",
+    "heavy": 6,
+    "atoms": 10,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_345539_2",
+    "events": [
+     {
+      "product": "C#C.C#CC=O",
+      "records": [
+       {
+        "record": "MR_345539_2",
+        "direction": "reverse",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 75.64951749997647,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     }
+    ]
+   }
+  ],
+  "backups": [
+   {
+    "inchikey": "BLCYQHVXVAUROS-UHFFFAOYSA-N",
+    "smiles": "CC(=C=O)OO",
+    "heavy": 6,
+    "atoms": 10,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_573229_0",
+    "events": [
+     {
+      "product": "Cc1ooc1O",
+      "records": [
+       {
+        "record": "MR_573229_0",
+        "direction": "reverse",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 70.189639999993,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "DFSURMGHKWCFRZ-UHFFFAOYSA-N",
+    "smiles": "C#COC(O)O",
+    "heavy": 6,
+    "atoms": 10,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_178869_2",
+    "events": [
+     {
+      "product": "C#C.O=C(O)O",
+      "records": [
+       {
+        "record": "MR_178869_2",
+        "direction": "reverse",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 70.56927749999758,
+        "type": "Intended"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "HWAMBBAWNQPKER-UHFFFAOYSA-N",
+    "smiles": "C#CC1OC1O",
+    "heavy": 6,
+    "atoms": 10,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_354226_0",
+    "events": [
+     {
+      "product": "C#CC(O)C=O",
+      "records": [
+       {
+        "record": "MR_354226_0",
+        "direction": "reverse",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 36.908922499982,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     }
+    ]
+   }
+  ]
+ },
+ "H2_pool": 7642,
+ "H2": {
+  "registered": [
+   {
+    "inchikey": "IUPJSFOHUQGEDR-UHFFFAOYSA-N",
+    "smiles": "O=C1OC(=O)O1",
+    "heavy": 6,
+    "atoms": 6,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_632596_2",
+    "events": [
+     {
+      "product": "O=C=O.O=C=O",
+      "records": [
+       {
+        "record": "MR_632596_2",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 8.565375000025739,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "LUDWIQMUCXOAHN-UHFFFAOYSA-N",
+    "smiles": "[O]C12OC1([O])O2",
+    "heavy": 6,
+    "atoms": 6,
+    "radical_electrons": 2,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_632596_0",
+    "events": [
+     {
+      "product": "O=C=O.O=C=O",
+      "records": [
+       {
+        "record": "MR_632596_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 8.565375000025739,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "BGZXDAKDGVIYFF-UHFFFAOYSA-N",
+    "smiles": "OC(O)=C1OO1",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_176550_0",
+    "events": [
+     {
+      "product": "Oc1ooc1O",
+      "records": [
+       {
+        "record": "MR_176550_0",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 4,
+        "DE_F_kcal": 72.91863749998711,
+        "type": "Intended"
+       },
+       {
+        "record": "MR_176550_1",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 4,
+        "DE_F_kcal": 72.90295000002672,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   }
+  ],
+  "backups": [
+   {
+    "inchikey": "BVDBXCQISULKFW-UHFFFAOYSA-N",
+    "smiles": "O=C1OC(O)O1",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_701899_0",
+    "events": [
+     {
+      "product": "O=C=O.O=CO",
+      "records": [
+       {
+        "record": "MR_701899_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 15.41328250000035,
+        "type": "Intended"
+       },
+       {
+        "record": "MR_701899_2",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 11.551647499976667,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "BXNKCKFDLBMOTA-UHFFFAOYSA-N",
+    "smiles": "O=c1ccoo1",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_517710_0",
+    "events": [
+     {
+      "product": "O=C=CC1OO1",
+      "records": [
+       {
+        "record": "MR_517710_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 66.65869750002614,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "CQMRRHGHCNMNGP-UHFFFAOYSA-N",
+    "smiles": "O=C1C2C(=O)C12",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 1,
+    "first_record": "MR_466674_0",
+    "events": [
+     {
+      "product": "O=C=CC=C=O",
+      "records": [
+       {
+        "record": "MR_466674_0",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 15.187382499964317,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   }
+  ]
+ },
+ "H3_pool": 3187,
+ "H3": {
+  "registered": [
+   {
+    "inchikey": "DQDIOSJFAJICLS-UHFFFAOYSA-N",
+    "smiles": "O=C(O)C1OO1",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 2,
+    "first_record": "MR_298574_1",
+    "events": [
+     {
+      "product": "O=[O+]/C=C(\\[O-])O",
+      "records": [
+       {
+        "record": "MR_298574_1",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 1,
+        "DE_F_kcal": 42.68004000000005,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     },
+     {
+      "product": "O=[O+]/C=C(/[O-])O",
+      "records": [
+       {
+        "record": "MR_298574_2",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 1,
+        "DE_F_kcal": 38.090504999959336,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "HJZVPBWBPZFCST-UHFFFAOYSA-N",
+    "smiles": "O=COOOO",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 2,
+    "first_record": "MR_407434_2",
+    "events": [
+     {
+      "product": "O=COO.O=O",
+      "records": [
+       {
+        "record": "MR_407434_2",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 52.35734500000064,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     },
+     {
+      "product": "O=CO.O=[O+][O-]",
+      "records": [
+       {
+        "record": "MR_407436_1",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 41.12948750002687,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "IBHMKHMMZPPEQT-UHFFFAOYSA-N",
+    "smiles": "O=C=CC=C=O",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 2,
+    "first_record": "MR_466673_0",
+    "events": [
+     {
+      "product": "O=c1ccc1=O",
+      "records": [
+       {
+        "record": "MR_466673_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 1,
+        "DE_F_kcal": 29.6280399999948,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     },
+     {
+      "product": "O=C1C2C(=O)C12",
+      "records": [
+       {
+        "record": "MR_466674_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 40.18070749996113,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   }
+  ],
+  "backups": [
+   {
+    "inchikey": "JOALXJIWVKUVBR-UHFFFAOYSA-N",
+    "smiles": "O=CC(=O)OO",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 2,
+    "first_record": "MR_252678_0",
+    "events": [
+     {
+      "product": "O=COO.[C-]#[O+]",
+      "records": [
+       {
+        "record": "MR_252678_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 48.67580250002163,
+        "type": "Intended"
+       },
+       {
+        "record": "MR_252683_0",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 48.67580250002163,
+        "type": "xTB-IRC"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     },
+     {
+      "product": "O=COC(=O)O",
+      "records": [
+       {
+        "record": "MR_406954_1",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 4,
+        "DE_F_kcal": 40.8069525000208,
+        "type": "Intended"
+       },
+       {
+        "record": "MR_406954_2",
+        "direction": "reverse",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 4,
+        "DE_F_kcal": 40.8069525000208,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "KEMBXDPMWJGADL-UHFFFAOYSA-N",
+    "smiles": "O=COC(=O)O",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 6,
+    "first_record": "MR_86164_0",
+    "events": [
+     {
+      "product": "O=COC(=O)O",
+      "records": [
+       {
+        "record": "MR_86164_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 28.12580500000664,
+        "type": "Intended"
+       },
+       {
+        "record": "MR_86174_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 2,
+        "DE_F_kcal": 21.93551750004815,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     },
+     {
+      "product": "O=C(O)C(=O)O",
+      "records": [
+       {
+        "record": "MR_86165_0",
+        "direction": "forward",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 4,
+        "DE_F_kcal": 119.10954000000471,
+        "type": "Intended"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     }
+    ]
+   },
+   {
+    "inchikey": "MUBZPKHOEPUJKR-UHFFFAOYSA-N",
+    "smiles": "O=C(O)C(=O)O",
+    "heavy": 6,
+    "atoms": 8,
+    "radical_electrons": 0,
+    "state": "state_unverified",
+    "n_events": 4,
+    "first_record": "MR_15229_0",
+    "events": [
+     {
+      "product": "O=C(O)O.[C-]#[O+]",
+      "records": [
+       {
+        "record": "MR_15229_0",
+        "direction": "forward",
+        "h_change": false,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 62.63830499997525,
+        "type": "Intended"
+       }
+      ],
+      "h_change": false,
+      "heavy_change": true
+     },
+     {
+      "product": "O=C=O.O=CO",
+      "records": [
+       {
+        "record": "MR_15233_0",
+        "direction": "forward",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 73.16650000000337,
+        "type": "Intended"
+       },
+       {
+        "record": "MR_15233_1",
+        "direction": "forward",
+        "h_change": true,
+        "heavy_change": true,
+        "n_changed_bonds": 3,
+        "DE_F_kcal": 73.16650000000337,
+        "type": "Intended"
+       }
+      ],
+      "h_change": true,
+      "heavy_change": true
+     }
+    ]
+   }
+  ]
+ }
+}
