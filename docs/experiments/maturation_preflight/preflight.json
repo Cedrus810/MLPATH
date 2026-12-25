@@ -12,7 +12,7 @@
       "evidence": {
         "implementation_sha256": "4014c4b267b251422fbdc07cb48cb5d3edf6de62b25d4320025864b8b181dae7",
         "input_structure_sha256": "29926f3cd421e3d367b0971772fb7ea58e5047c3bc7f50b5c82e46209148a304",
-        "host": "kasuga02",
+        "host": "<host-b>",
         "versions": {
           "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
           "platform": "Linux-7.2.2-1-cachyos-x86_64-with-glibc2.44",
@@ -29,7 +29,7 @@
         "calculator": {
           "factory": "prrs.calculators:mace_factory",
           "kwargs": {
-            "model_paths": "/home/ruigengji/MLP/mace/MACE-OFF24_medium.model",
+            "model_paths": "<home>/MLP/mace/MACE-OFF24_medium.model",
             "device": "cuda",
             "default_dtype": "float64"
           },
@@ -356,12 +356,12 @@
           {
             "channel_id": "rc0000",
             "event_key": "a04410b76e16b117",
-            "run_dir": "/home/ruigengji/MLPATH/runs/p1_committor1"
+            "run_dir": "<home>/MLPATH/runs/p1_committor1"
           },
           {
             "channel_id": "rc0000",
             "event_key": "a04410b76e16b117",
-            "run_dir": "/home/ruigengji/MLPATH/runs/p1_round7"
+            "run_dir": "<home>/MLPATH/runs/p1_round7"
           }
         ],
         "backend": [
@@ -377,8 +377,8 @@
           "mean": 0.4191608865801552
         },
         "source_run_fingerprints": {
-          "/home/ruigengji/MLPATH/runs/p1_committor1": "ec32bc3df5d2bf1443d486eb4ccbe6a01cf23529a55b56744e3c87437e7efdf0",
-          "/home/ruigengji/MLPATH/runs/p1_round7": "8eb7d82f572a995f8a211d5a6ef97b007e7e0878521a77869788baa36dbfcbdf"
+          "<home>/MLPATH/runs/p1_committor1": "ec32bc3df5d2bf1443d486eb4ccbe6a01cf23529a55b56744e3c87437e7efdf0",
+          "<home>/MLPATH/runs/p1_round7": "8eb7d82f572a995f8a211d5a6ef97b007e7e0878521a77869788baa36dbfcbdf"
         }
       },
       "failures": [],
@@ -419,7 +419,7 @@
   "baseline": {
     "kind": "mlpath-maturation-baseline",
     "recorded_utc": "2026-10-03",
-    "environment": "openmm_dev (/home/ruigengji/miniforge3/envs/openmm_dev), repository root make targets",
+    "environment": "openmm_dev (<home>/miniforge3/envs/openmm_dev), repository root make targets",
     "pytest": {
       "command": "make test",
       "result": "537 passed, 7 skipped",

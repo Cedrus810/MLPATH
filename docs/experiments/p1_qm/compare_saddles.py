@@ -11,7 +11,7 @@ from prrs.chemistry import automorphisms, symmetric_rmsd
 from prrs.config import SearchConfig
 from prrs.runner import _wavenumbers, curvature_spectrum
 
-M = "/home/ruigengji/MLP/mace/MACE-OFF24_medium.model"
+M = "<home>/MLP/mace/MACE-OFF24_medium.model"
 from prrs import torch_guard
 torch_guard.install(trusted=[M])
 from mace.calculators import MACECalculator

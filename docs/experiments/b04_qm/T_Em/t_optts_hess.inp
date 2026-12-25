@@ -1,5 +1,5 @@
 ! ExtOpt OptTS
-%method ProgExt "/home/ruigengji/MLPATH/scripts/mace_engrad.sh" end
+%method ProgExt "<home>/MLPATH/scripts/mace_engrad.sh" end
 %geom
   InHess Read
   InHessName "guess.hess"

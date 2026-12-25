@@ -172,9 +172,9 @@ interface, adapt or use parts of their codes:
 
   ***********************************
   * Starting time: Fri Oct 30 18:34:26 2026
-  * Host name:     kasuga02
+  * Host name:     <host-b>
   * Process ID:    65485
-  * Working dir.:  /home/ruigengji/MLPATH/docs/experiments/b05_qm/orca_check
+  * Working dir.:  <home>/MLPATH/docs/experiments/b05_qm/orca_check
   ***********************************
 
 Your calculation utilizes the geometrical counterpoise correction gCP

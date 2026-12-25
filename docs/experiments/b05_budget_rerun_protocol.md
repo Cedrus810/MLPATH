@@ -1,7 +1,7 @@
 # b05 两侧下降的预算重跑协议(PLAN 第 5 件 · 5.0,零代码)
 
-**状态:协议已写,待在有 MACE checkpoint 的机器(kasuga02)执行。**
-本机 yayoi 无 `MACE-OFF24_medium.model`,跑不了 POLAR-1。
+**状态:协议已写,待在有 MACE checkpoint 的机器(<host-b>)执行。**
+本机 <cluster> 无 `MACE-OFF24_medium.model`,跑不了 POLAR-1。
 
 ## 为什么是这一步(出处,不改写)
 
@@ -33,7 +33,7 @@ B(碎片刚体转动,2026-09-13)**不是**它的替代品:B 之后鞍点不动,�
 | `quench_steps` | 500 | **1500** | 续算实测差约 59 步(其 2×=1000 已收敛);下降起点更远,取 3× 留余量,不取无上限 |
 | `irc_relay_hops` | 3 | **8** | 观测到中继用尽;取观测值之上仍有限的值,链跑飞仍会 fail closed 停下 |
 
-## 执行步骤(kasuga02)
+## 执行步骤(<host-b>)
 
 ```
 1. 先核实现:make hash 必须等于当时发布的指纹(跑之前记录在案的 implementation_sha256;
@@ -59,7 +59,7 @@ B(碎片刚体转动,2026-09-13)**不是**它的替代品:B 之后鞍点不动,�
 
 ## 执行结果 · 2026-09-22 · `runs/b05_saddle_descent_budget/`
 
-kasuga02，`implementation_sha256 = ec32bc3df5d2bf14`（跑前两机核过）。
+<host-b>，`implementation_sha256 = ec32bc3df5d2bf14`（跑前两机核过）。
 脚本 `docs/experiments/b05_saddle_descent_budget.py` —— 由本目录的 `b05_saddle_descent.py`
 复制而来，**只改两处**（两项预算 + 输出目录），两处锚点都带 `assert`。原目录未覆盖。
 

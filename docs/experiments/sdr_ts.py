@@ -12,7 +12,7 @@ from ase.optimize import LBFGS
 from ase.constraints import FixInternals
 from mace.calculators import MACECalculator
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 calc = MACECalculator(model_paths=MODEL, device="cuda", default_dtype="float64")
 
 atoms = molecule("CH3CH2OH")

@@ -128,7 +128,7 @@ VALENCE = {1: 1, 6: 4, 8: 2, 9: 1, 17: 1, 35: 1, 53: 1}     # H C O F Cl Br I
    `no_assignment_satisfies_valences` —— 立体化学记为未解析。
    b04 无手性中心所以无损；**b05 也无**（叔丁基氯的中心碳有三个等价甲基）。
    哪一格第一次真的需要阴离子上的构型，那一格才需要真正的电荷感知价键表。
-   彻底重做 VALENCE 已另立为身份协议研究，**不再阻塞主线**（`docs/DECISIONS_PENDING.md`）。
+   彻底重做 VALENCE 已另立为身份协议研究，**不再阻塞主线**（`docs/archive/DECISIONS_PENDING.md`）。
 
 2. **N / P / S 缺席，砍掉 B 组一大半。** 胺作碱的 E2、SNAr、亲核酰基取代、
    膦配体、硫醇负离子 —— 全都出不了 `unresolved`。

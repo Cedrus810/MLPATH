@@ -1,11 +1,11 @@
 
 import json, sys, time
 from pathlib import Path
-sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+sys.path.insert(0, "<home>/MLPATH/src")
 from ase.io import read
 from prrs.calculators import load_factory
-meta = json.loads(Path("/home/ruigengji/MLPATH/runs/p2_round6/config.json").read_text())["calculator"]
-atoms = read("/home/ruigengji/MLPATH/runs/p2_oxobutanal/p2_input.extxyz")
+meta = json.loads(Path("<home>/MLPATH/runs/p2_round6/config.json").read_text())["calculator"]
+atoms = read("<home>/MLPATH/runs/p2_oxobutanal/p2_input.extxyz")
 atoms.calc = load_factory(meta["factory"], meta["kwargs"])()
 atoms.get_potential_energy()
 n = int(sys.argv[1])

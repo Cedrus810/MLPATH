@@ -136,13 +136,13 @@ bracket [0.2750, 0.3000]  B=m0000  {m0000:14, m0001:2}  p_B 0.875  95% [0.640, 0
 新测试 `test_a_shot_starts_from_the_frame_it_is_given`，变异检验过（改回 `deliver=True` 即红）。
 指纹 `63be7064f9e09f82` → **`4014c4b267b25142`**。
 
-重跑：`.scratch/queue_committor2.sh` 在 kasuga02 上串行跑 `make check` → `runs/p1_committor2`
+重跑：`.scratch/queue_committor2.sh` 在 <host-b> 上串行跑 `make check` → `runs/p1_committor2`
 （同一份 `.scratch/p1_committor_config.json`），进度看 `.scratch/queue_c2/STATUS`。
 **结果出来之前，本节以上的 p_B 表一律不可引用。**
 
 ### 重跑结果 · `runs/p1_committor2` · 指纹 `4014c4b267b25142`
 
-kasuga02 串行：`make check` 绿（466 passed / 7 skipped，digest 332 / 2136 / 4 零差异）→ 重跑
+<host-b> 串行：`make check` 绿（466 passed / 7 skipped，digest 332 / 2136 / 4 零差异）→ 重跑
 `status: completed`（上次那次 34 分钟被 kill）。80 发射击首帧势能与 ridge 帧**逐位相同**（0 例 dV≠0）。
 
 | scan | 坐标 | 源 → B | bracket | A / B / 其他 | p_B | 95% Wilson | 修复前 |
@@ -190,7 +190,7 @@ kasuga02 串行：`make check` 绿（466 passed / 7 skipped，digest 332 / 2136 
 
 ## 2026-09-26 · 首次进入确认结果：替换已撤回的条目（原文保留）
 
-按 [`P1_COMMITTOR_FIRST_ENTRY_PROTOCOL.md`](P1_COMMITTOR_FIRST_ENTRY_PROTOCOL.md)（冻结 2026-09-25）第 1 段。`runs/p1_first_entry_confirm/verdict.json`（`docs/experiments/p1_first_entry_confirm.py --analyse`，用户 2026-09-26 16:23 运行）。射击 2026-09-25 19:54 → 09-26 10:08（14 h 14 min，kasuga02）。协议 sha256 `b685120f…` 与冻结时一致，实现指纹 `ae47c4d9`。每窗口 N = 50，新 seed（`seed0_published + 100000 + i`），1280 步不提前停、每步存帧；k = 160 步。
+按 [`P1_COMMITTOR_FIRST_ENTRY_PROTOCOL.md`](P1_COMMITTOR_FIRST_ENTRY_PROTOCOL.md)（冻结 2026-09-25）第 1 段。`runs/p1_first_entry_confirm/verdict.json`（`docs/experiments/p1_first_entry_confirm.py --analyse`，用户 2026-09-26 16:23 运行）。射击 2026-09-25 19:54 → 09-26 10:08（14 h 14 min，<host-b>）。协议 sha256 `b685120f…` 与冻结时一致，实现指纹 `ae47c4d9`。每窗口 N = 50，新 seed（`seed0_published + 100000 + i`），1280 步不提前停、每步存帧；k = 160 步。
 
 | scan | 坐标 | A / B / 未定 | **p_B_given_AB** | 95% Wilson（本窗口自己的） | V2 翻转 80↔160 / 160↔320 | V3 再离开 | V4 quench 不一致 | V5 未定 | 可引用 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

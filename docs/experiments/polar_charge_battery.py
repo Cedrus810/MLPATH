@@ -26,7 +26,7 @@ from mace.calculators import MACECalculator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-MACE = Path("/home/ruigengji/MLP/mace")
+MACE = Path("<home>/MLP/mace")
 KCAL = 23.060548
 MODELS = [("MACE-POLAR-1-S", MACE / "MACE-POLAR-1-S.model", "PolarMACE"),
           ("MACE-POLAR-1-M", MACE / "MACE-POLAR-1-M.model", "PolarMACE"),

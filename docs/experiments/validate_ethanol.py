@@ -1,5 +1,5 @@
 """Independent frequency cross-check on the real system: ethanol minimum and both TSs."""
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.io import read
 from ase.optimize import LBFGS
@@ -9,10 +9,10 @@ from prrs.runner import curvature_spectrum, _wavenumbers
 from prrs import validation as v
 np.set_printoptions(precision=6, suppress=True, linewidth=170)
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 factory = lambda: mace_factory(MODEL, device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.001)
-RUN = "/tmp/claude-1000/-home-ruigengji-MLPATH/bb9f534a-d589-44d0-a5ee-9f722d565b5e/scratchpad/p0_run3"
+RUN = "/tmp/claude-1000/-home-<user>-MLPATH/bb9f534a-d589-44d0-a5ee-9f722d565b5e/scratchpad/p0_run3"
 
 def check(atoms, label):
     ours_all, _, floor, prov = curvature_spectrum(atoms, factory, cfg, source="analytic")
@@ -36,7 +36,7 @@ def check(atoms, label):
         print(f"     icm ours {_wavenumbers(neg_ours)}   icm ASE {_wavenumbers(neg_theirs)}")
 
 atoms = read(f"{RUN}/chemical/c0000/m0000.extxyz") if False else None
-minimum = read("/home/ruigengji/MLPATH/runs/e2e_ethanol/input.extxyz")
+minimum = read("<home>/MLPATH/runs/e2e_ethanol/input.extxyz")
 minimum.calc = factory()
 LBFGS(minimum, logfile=None).run(fmax=1e-4, steps=500)
 check(minimum, "ethanol minimum")

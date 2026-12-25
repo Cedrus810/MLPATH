@@ -4,7 +4,7 @@ For a symmetric double well the constrained minimum on that surface is the saddl
 naive Cartesian midpoint is not, because the O...O contraction is part of the reaction
 coordinate and averaging two structures does not contract anything.
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.io import read, write
 from ase.optimize import BFGS
@@ -14,7 +14,7 @@ from prrs.config import SearchConfig
 from prrs.reliability import GuardedCalculator
 from prrs.runner import curvature_spectrum, _wavenumbers, response_curvature, floor_residual
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 A = read("p1_run/chemical/c0000_m0000.extxyz"); A.calc = factory()

@@ -69,7 +69,7 @@ b05        (16 原子, 4.6) 191     24    13%    TRUE       max_directions
 
 `perturbations.propose` 的 docstring 早写了这件事（"A fixed total budget cannot hold a
 fixed hit rate while candidates grow with the molecule"）—— b05 是第一次把它量出来，
-而量出来的东西触发了**方向合同裁决**（用户 2026-09-09，见 `docs/DECISIONS_PENDING.md`）：
+而量出来的东西触发了**方向合同裁决**（用户 2026-09-09，见 `docs/archive/DECISIONS_PENDING.md`）：
 **这一格因此暂停。**
 
 ## 状态
@@ -113,7 +113,7 @@ fixed hit rate while candidates grow with the molecule"）—— b05 是第一�
 
 ## 怎么跑
 
-计算在 183（kasuga02）或本机（kasuga01），见 `env/BASELINE.md`。
+计算在 183（<host-b>）或本机（<host-a>），见 `env/BASELINE.md`。
 
 ```bash
 python benchmarks/b05_tertiary_halide/build.py benchmarks/b05_tertiary_halide/input.extxyz

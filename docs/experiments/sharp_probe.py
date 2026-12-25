@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/ruigengji/MLPATH/src')
+import sys; sys.path.insert(0,'<home>/MLPATH/src')
 import numpy as np
 from ase import Atoms
 from ase.calculators.calculator import Calculator, all_changes

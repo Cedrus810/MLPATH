@@ -8,7 +8,7 @@ C10H10O2，22 原子，中性闭壳。反应是螯合环内的分子内质子转
 
 ## 状态：`fixture` —— 验收已通过，验收职责移交（2026-09-04）
 
-**P3 的判据冻结过并判定通过。** `docs/P3_BENZOYLACETONE_ACCEPTANCE.md`，2026-09-03，
+**P3 的判据冻结过并判定通过。** `docs/archive/P3_BENZOYLACETONE_ACCEPTANCE.md`，2026-09-03，
 冻结时实现 `2f02fef9ec01573a`，A1–A4 / B1–B4 / C1–C3 / D1–D2，
 **判定：通过（模型限定，MACE-OFF24_medium）**。"不要求所有 seed 全绿"也已执行 ——
 命中率 6/16 在**观察项（记录，不作判据）**里。
@@ -21,7 +21,7 @@ C10H10O2，22 原子，中性闭壳。反应是螯合环内的分子内质子转
 
 现在 B 组那几条 —— `saddle_order == 1`、`curvature_source == "analytic"`、
 `trivial_mode_floor_worst_residual` —— **全部是用产生这个鞍点的同一张势能面去认证它**。
-`docs/HANDOFF.md` §1 已经点过这个形状的风险：
+`docs/archive/HANDOFF.md` §1 已经点过这个形状的风险：
 *"a wrong Hessian makes both wrong together and their agreement is not corroboration."*
 
 独立 QM 是唯一能切开这个循环的东西。而它对 P1 已经做过一次
@@ -34,7 +34,7 @@ C10H10O2，22 原子，中性闭壳。反应是螯合环内的分子内质子转
 
 P1 实测：几何 0.0151 Å 过，**势垒 419 对 134 meV 不过（3 倍）**。
 若把能量写进 pass/fail，P0–P3 在 MACE-OFF24 上全部变成失败 —— 而那 285 meV
-今天已经归因清楚：**在模型，不在方法**（`docs/HANDOFF.md` §11）。
+今天已经归因清楚：**在模型，不在方法**（`docs/archive/HANDOFF.md` §11）。
 
 ```
 pass/fail   A、B 是真极小（0 虚频）· TS 恰好 1 虚频 · IRC 两端确实是 A 和 B
@@ -86,7 +86,7 @@ pass/fail   A、B 是真极小（0 虚频）· TS 恰好 1 虚频 · IRC 两端�
 
 ## 第 3 件：OFF24 上的单侧连接失败 —— 记为该势能面的属性
 
-**事实**（`docs/HANDOFF.md` §5）：双侧连接只在 POLAR-1 上拿到，
+**事实**（`docs/archive/HANDOFF.md` §5）：双侧连接只在 POLAR-1 上拿到，
 `connects_two_nodes = True`，鞍点两侧分别落回 A（`8710064d…`）和 B（`b1a4338a…`）。
 在 MACE-OFF24 上 `side +1` 到不了 A，`quench_steps = 5000` 也不行 —— **不是预算问题**。
 

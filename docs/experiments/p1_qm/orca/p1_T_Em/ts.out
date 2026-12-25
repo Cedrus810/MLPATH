@@ -172,7 +172,7 @@ interface, adapt or use parts of their codes:
 
   ***********************************
   * Starting time: Fri Sep  4 20:33:58 2026
-  * Host name:     kasuga02
+  * Host name:     <host-b>
   * Process ID:    74955
   * Working dir.:  /tmp/p1_T_Em
   ***********************************
@@ -197,7 +197,7 @@ WARNING: Geometry Optimization
          For restart on a previous wavefunction, please use MOREAD
 
 Using external energy/gradient program given in input:
-  "/home/ruigengji/MLPATH/scripts/mace_engrad.sh"
+  "<home>/MLPATH/scripts/mace_engrad.sh"
 
 
 WARNING: four-center integrals in TRAH must be done with SHARK!
@@ -209,7 +209,7 @@ WARNING: four-center integrals in TRAH must be done with SHARK!
 ================================================================================
 NAME = ts.inp
 |  1> ! ExtOpt OptTS NumFreq
-|  2> %method ProgExt "/home/ruigengji/MLPATH/scripts/mace_engrad.sh" end
+|  2> %method ProgExt "<home>/MLPATH/scripts/mace_engrad.sh" end
 |  3> %geom Calc_Hess true end
 |  4> * xyzfile 0 1 g.xyz
 |  5> 
@@ -351,7 +351,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.040904224635   120.68895874   180.00000085
  H      4   3   2     2.065341854690   116.43312848   180.00000000
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh ts_EXT.extinp.tmp   ... 
+Calling <home>/MLPATH/scripts/mace_engrad.sh ts_EXT.extinp.tmp   ... 
 
 
 External program completed successfully in 211.889 sec
@@ -387,7 +387,7 @@ MAX gradient                       ...    0.0424334513
 ERROR (SHARK): Failed to read input file (ts.SHARKINP.tmp)
 
 ORCA finished by error termination in PROPINT
-Calling Command: /home/korakuen/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2/orca_propint ts.propintinp.tmp ts 
+Calling Command: <remote-home>/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2/orca_propint ts.propintinp.tmp ts 
 [file orca_tools/qcmsg.cpp, line 394]: 
   .... aborting the run
 

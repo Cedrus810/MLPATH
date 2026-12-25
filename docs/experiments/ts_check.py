@@ -1,5 +1,5 @@
 """Does kappa_a along the reported unstable mode converge to lambda_1 as a -> 0?"""
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.io import read
 from ase import units
@@ -8,9 +8,9 @@ from prrs.config import SearchConfig
 from prrs.reliability import GuardedCalculator
 from prrs.runner import curvature_spectrum, response_curvature, _mass_weighted_direction
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
-atoms = read("/tmp/claude-1000/-home-ruigengji-MLPATH/bb9f534a-d589-44d0-a5ee-9f722d565b5e/scratchpad/p0_run2/ts_candidates/ts0000.extxyz")
+atoms = read("/tmp/claude-1000/-home-<user>-MLPATH/bb9f534a-d589-44d0-a5ee-9f722d565b5e/scratchpad/p0_run2/ts_candidates/ts0000.extxyz")
 atoms.calc = factory()
 cfg = SearchConfig(quench_fmax_eV_A=0.001)
 lam, vec, floor, prov = curvature_spectrum(atoms, factory, cfg, source="analytic")

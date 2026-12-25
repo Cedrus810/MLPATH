@@ -4,13 +4,13 @@ Round 3 bracketed the surface to [0.25, 0.275] A on the O-H stretch and every tr
 still quenched into a basin. If climbing from those frames reaches lambda_1 = -37.3, the
 remaining gap is plumbing, not method.
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.io import read
 from prrs.calculators import mace_factory
 from prrs.config import SearchConfig
 from prrs.runner import follow_min_mode, curvature_spectrum
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002, min_mode_fmax_eV_A=0.01,
                    min_mode_step_A=0.05, min_mode_max_steps=200, min_mode_refresh=5)

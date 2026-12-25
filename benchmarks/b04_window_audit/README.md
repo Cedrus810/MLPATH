@@ -10,7 +10,7 @@ reproduced within absolute 1e-5 Angstrom before any alternate horizon ran.
 Then exactly the same source/probe/seed/amplitude set was run at 100 steps
 (25 fs) and 400 steps (100 fs), with the other configuration unchanged.
 Float64 CPU, two Torch threads, the explicitly hashed local
-`/home/ruigengji/MLP/mace/MACE-POLAR-1-M.model`, 21 trials, approximately
+`<home>/MLP/mace/MACE-POLAR-1-M.model`, 21 trials, approximately
 2429.57 seconds. The source manifest/network/attempts hashes were unchanged.
 
 | Horizon | Returned-to-departed window | Unresolved samples |
@@ -33,7 +33,7 @@ root, create JSON factory kwargs with `device="cpu"`,
 absolute checkpoint path to its current content SHA256. Use a new directory:
 
 ```sh
-PYTHONPATH=src:. /home/ruigengji/miniforge3/envs/openmm_dev/bin/python -m prrs audit-windows \
+PYTHONPATH=src:. <home>/miniforge3/envs/openmm_dev/bin/python -m prrs audit-windows \
   --run runs/b04_frozen2 --output runs/my_b04_window_audit \
   --calculator benchmarks.b04_sn2_chloride.calculator:polar1 \
   --calculator-kwargs /path/to/cpu_kwargs.json \
@@ -45,4 +45,4 @@ The command returns 2 for this non-certified result. To match the recorded
 thread count, call `replay_window_audit` from a Python process after
 `torch.set_num_threads(2)`. All model loading remains explicit and local.
 The complete repair/evidence boundary is in
-[MAJOR_FIXES_2026-10-04](../../docs/MAJOR_FIXES_2026-10-04.md).
+MAJOR_FIXES_2026-10-04（本地归档，已作废）.

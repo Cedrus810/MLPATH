@@ -36,7 +36,7 @@ from prrs.config import SearchConfig                                 # noqa: E40
 from prrs.runner import confirm_minimum, curvature_spectrum, _wavenumbers  # noqa: E402
 from mace.calculators import MACECalculator                          # noqa: E402
 
-MACE = Path("/home/ruigengji/MLP/mace")
+MACE = Path("<home>/MLP/mace")
 MODELS = [("MACE-omol-0-4M", MACE / "mace-omol-0-extra-large-4M.model", "MACE"),
           ("MACE-POLAR-1-M", MACE / "MACE-POLAR-1-M.model", "PolarMACE")]
 KCAL = 23.060548

@@ -7,7 +7,7 @@ it by building both endpoints from one skeleton and only moving the proton. This
 the same construction works here, and reports what the event key actually is.
 """
 import sys, json
-sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from ase.optimize import LBFGS
@@ -19,7 +19,7 @@ from prrs.chemistry import chemical_key, classify_transition, reaction_event_key
 from prrs.config import SearchConfig
 from prrs.runner import curvature_spectrum, floor_residual
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 factory = lambda: mace_factory(MODEL, device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 
@@ -93,9 +93,9 @@ report["meta"] = dict(o_donor=o_donor, o_acceptor=o_acceptor, h_shared=h_shared,
                       event_reverse=ev_r["key"], classify=str(cls),
                       broken=ev_f["broken"], formed=ev_f["formed"],
                       atom_order="".join(sym))
-json.dump(report, open("/home/ruigengji/MLPATH/runs/p3_ordering_check.json", "w"),
+json.dump(report, open("<home>/MLPATH/runs/p3_ordering_check.json", "w"),
           indent=2, default=str)
 from ase.io import write
-write("/home/ruigengji/MLPATH/runs/p3_A_common_order.extxyz", A)
-write("/home/ruigengji/MLPATH/runs/p3_B_common_order.extxyz", B)
+write("<home>/MLPATH/runs/p3_A_common_order.extxyz", A)
+write("<home>/MLPATH/runs/p3_B_common_order.extxyz", B)
 print("\nwrote runs/p3_ordering_check.json and the two extxyz endpoints")

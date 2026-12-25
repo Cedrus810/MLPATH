@@ -4,7 +4,7 @@ E(R(s)x) = E(x) for all s, so d2/ds2 gives  xdot^T H xdot = omega^2 (g . x_perp)
 Translations have no such term. Tested at non-stationary geometries where the
 contamination is large, and at the minimum where it must vanish.
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src"); sys.path.insert(0, "/home/ruigengji/MLPATH/tests")
+import sys; sys.path.insert(0, "<home>/MLPATH/src"); sys.path.insert(0, "<home>/MLPATH/tests")
 import numpy as np
 from ase import Atoms
 from prrs.calculators import double_well_factory

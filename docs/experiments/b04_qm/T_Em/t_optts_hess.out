@@ -172,9 +172,9 @@ interface, adapt or use parts of their codes:
 
   ***********************************
   * Starting time: Tue Sep 22 19:41:47 2026
-  * Host name:     kasuga02
+  * Host name:     <host-b>
   * Process ID:    479595
-  * Working dir.:  /home/ruigengji/MLPATH/docs/experiments/b04_qm/T_Em
+  * Working dir.:  <home>/MLPATH/docs/experiments/b04_qm/T_Em
   ***********************************
 
 
@@ -197,7 +197,7 @@ WARNING: Geometry Optimization
          For restart on a previous wavefunction, please use MOREAD
 
 Using external energy/gradient program given in input:
-  "/home/ruigengji/MLPATH/scripts/mace_engrad.sh"
+  "<home>/MLPATH/scripts/mace_engrad.sh"
 
 
 WARNING: four-center integrals in TRAH must be done with SHARK!
@@ -209,7 +209,7 @@ WARNING: four-center integrals in TRAH must be done with SHARK!
 ================================================================================
 NAME = t_optts_hess.inp
 |  1> ! ExtOpt OptTS
-|  2> %method ProgExt "/home/ruigengji/MLPATH/scripts/mace_engrad.sh" end
+|  2> %method ProgExt "<home>/MLPATH/scripts/mace_engrad.sh" end
 |  3> %geom
 |  4>   InHess Read
 |  5>   InHessName "guess.hess"
@@ -331,7 +331,7 @@ INTERNAL COORDINATES (A.U.)
  H      1   2   4     2.021946113287    90.00000000   239.99900447
  H      1   2   5     2.021946113287    90.00000000   240.00199106
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   ... 
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   ... 
 
 
 External program completed successfully in 2.866 sec
@@ -532,7 +532,7 @@ INTERNAL COORDINATES (A.U.)
  H      1   2   4     2.023619998380    90.13156314   239.98795046
  H      1   2   4     2.023693195614    90.14840844   119.99677761
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   > t_optts_hess.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   > t_optts_hess.lastext ...  done
 
 External program completed successfully in 1.737 sec
 ------------------------------------------------------------------------------
@@ -707,7 +707,7 @@ INTERNAL COORDINATES (A.U.)
  H      1   2   4     2.023401702186    89.89425254   239.98765111
  H      1   2   4     2.023469425358    89.90417939   119.99669725
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   > t_optts_hess.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   > t_optts_hess.lastext ...  done
 
 External program completed successfully in 1.240 sec
 ------------------------------------------------------------------------------
@@ -883,7 +883,7 @@ INTERNAL COORDINATES (A.U.)
  H      1   2   4     2.023416628515    90.07742073   239.98755130
  H      1   2   4     2.023487640492    90.09095074   119.99666234
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   > t_optts_hess.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   > t_optts_hess.lastext ...  done
 
 External program completed successfully in 1.255 sec
 ------------------------------------------------------------------------------
@@ -1063,7 +1063,7 @@ INTERNAL COORDINATES (A.U.)
  H      1   2   4     2.023367414749    90.05340666   239.98751897
  H      1   2   4     2.023436416627    90.06568317   119.99665539
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   ... 
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_hess_EXT.extinp.tmp   ... 
 
 
 External program completed successfully in 1.503 sec

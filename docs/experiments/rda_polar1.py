@@ -23,7 +23,7 @@ from ase.optimize import FIRE
 from mace.calculators import MACECalculator
 from prrs.state import encode
 
-MODEL = "/home/ruigengji/MLP/mace/MACE-POLAR-1-M.model"
+MODEL = "<home>/MLP/mace/MACE-POLAR-1-M.model"
 OUT = "docs/experiments/rda_polar1.json"
 calc = MACECalculator(model_paths=MODEL, model_type="PolarMACE", device="cuda",
                       default_dtype="float64")

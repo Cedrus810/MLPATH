@@ -36,7 +36,7 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 
 OUT = "docs/experiments/rda_refs/"
-POLAR = "/home/ruigengji/MLP/mace/MACE-POLAR-1-M.model"
+POLAR = "<home>/MLP/mace/MACE-POLAR-1-M.model"
 OFF24 = "models/MACE-OFF24_medium.model"
 WANT = [1.55, 1.90, 2.05, 2.20]
 

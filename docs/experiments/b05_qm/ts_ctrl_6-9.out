@@ -172,9 +172,9 @@ interface, adapt or use parts of their codes:
 
   ***********************************
   * Starting time: Fri Oct 30 18:57:16 2026
-  * Host name:     kasuga02
+  * Host name:     <host-b>
   * Process ID:    67010
-  * Working dir.:  /home/ruigengji/MLPATH/docs/experiments/b05_qm
+  * Working dir.:  <home>/MLPATH/docs/experiments/b05_qm
   ***********************************
 
 NOTE: MaxCore=2100 MB was set to SCF,MP2,MDCI,CIPSI,MRCI,RASCI and CIS

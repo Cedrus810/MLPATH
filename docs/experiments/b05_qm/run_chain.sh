@@ -7,7 +7,7 @@
 #   usage: run_chain.sh NAME NPROCS      (NAME: new_10-12 | ctrl_6-9)
 set -euo pipefail
 N=$1; P=$2
-O=/home/korakuen/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2
+O=$HOME/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2
 export PATH=$O:$PATH
 export LD_LIBRARY_PATH=$O${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 cd "$(dirname "$0")"

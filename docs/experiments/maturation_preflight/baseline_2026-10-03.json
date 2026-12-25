@@ -1,7 +1,7 @@
 {
   "kind": "mlpath-maturation-baseline",
   "recorded_utc": "2026-10-03",
-  "environment": "openmm_dev (/home/ruigengji/miniforge3/envs/openmm_dev), repository root make targets",
+  "environment": "openmm_dev (<home>/miniforge3/envs/openmm_dev), repository root make targets",
   "pytest": {
     "command": "make test",
     "result": "537 passed, 7 skipped",

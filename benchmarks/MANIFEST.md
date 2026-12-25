@@ -17,9 +17,9 @@
 | id | 体系 | 打的轴 | 模型 | 状态 | 现有材料 |
 | --- | --- | --- | --- | --- | --- |
 | b00 | 乙醇 | 构象发现 + 架构，无反应 | MACE-OFF24 | `fixture` | `runs/e2e_ethanol`，13/13 |
-| b01 | 丙二醛 | reaction event，**退化**自环 | MACE-OFF24 | `fixture` | `docs/P1_MALONALDEHYDE_ACCEPTANCE.md`，`runs/p1_round8` 13/13 |
-| b02 | 3-氧代丁醛烯醇 | 网络扩张 A→B，k_A ≠ k_B | MACE-OFF24 | `fixture` | `docs/P2_OXOBUTANAL_ACCEPTANCE.md`，`p2_check.py`，16/16 |
-| b03 | 苯甲酰丙酮 | 芳香图 + 螯合 + 竞争异构体 | MACE-OFF24 | **`fixture`** | `docs/P3_BENZOYLACETONE_ACCEPTANCE.md` 已判定通过；`benchmarks/b03_benzoylacetone/` |
+| b01 | 丙二醛 | reaction event，**退化**自环 | MACE-OFF24 | `fixture` | `docs/archive/P1_MALONALDEHYDE_ACCEPTANCE.md`，`runs/p1_round8` 13/13 |
+| b02 | 3-氧代丁醛烯醇 | 网络扩张 A→B，k_A ≠ k_B | MACE-OFF24 | `fixture` | `docs/archive/P2_OXOBUTANAL_ACCEPTANCE.md`，`p2_check.py`，16/16 |
+| b03 | 苯甲酰丙酮 | 芳香图 + 螯合 + 竞争异构体 | MACE-OFF24 | **`fixture`** | `docs/archive/P3_BENZOYLACETONE_ACCEPTANCE.md` 已判定通过；`benchmarks/b03_benzoylacetone/` |
 
 **b00–b02 打的其实是同一条化学轴**：都是分子内质子转移，碎片数恒为 1，
 势垒 419 / 361 / 316 meV 落在同一带，虚频 −3186 / −3010 / −3086 cm⁻¹ 也落在同一带
@@ -77,7 +77,7 @@ b03 的两项工程收尾（`r(O···O)` 几何门已建、OFF24 `side +1` 记�
 
 | id | 底物 | 问题（输出，不是前提） | 打的轴 | 模型 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| b04 | Cl⁻ + CH₃Cl | 取代通道上有没有确认极小 | **电荷** · 分子间 · 背面进攻 | **POLAR-1** | **`done`**（2026-09-13）—— 判据与 config 同日冻结；**冻结后第一次运行 `runs/b04_frozen1`（kasuga02）已机械评定通过**：`observed_direct`（ts0000/ts0001 两个 order-1 鞍点，`event_key = 847306d3f8c57bd4` 与三次探针逐字节相同），分步侧 `unanswered`（基覆盖 14/28，`direction_quota_fraction`），`check.py` 退出码 0。`implementation_sha256 = c393da782a1350a1`，digest 零差异。5/5 门通过；**三次**探针已跑；**PRRS 找到的 TS 已经 QM 复核通过**（`docs/experiments/b04_qm/`：精化到同一 QM 鞍点、双向 IRC 收敛、event_key 一致）；第三次探针（2026-09-09，交付修复后）**0 拒绝 · 1 个 bracket [0.75, 0.80] · ts0000 独立复现**。**冻结不追认既有 run**：probe1–4 都在冻结之前跑的，是探针不是验收，正式评定要一次冻结后的运行 |
+| b04 | Cl⁻ + CH₃Cl | 取代通道上有没有确认极小 | **电荷** · 分子间 · 背面进攻 | **POLAR-1** | **`done`**（2026-09-13）—— 判据与 config 同日冻结；**冻结后第一次运行 `runs/b04_frozen1`（<host-b>）已机械评定通过**：`observed_direct`（ts0000/ts0001 两个 order-1 鞍点，`event_key = 847306d3f8c57bd4` 与三次探针逐字节相同），分步侧 `unanswered`（基覆盖 14/28，`direction_quota_fraction`），`check.py` 退出码 0。`implementation_sha256 = c393da782a1350a1`，digest 零差异。5/5 门通过；**三次**探针已跑；**PRRS 找到的 TS 已经 QM 复核通过**（`docs/experiments/b04_qm/`：精化到同一 QM 鞍点、双向 IRC 收敛、event_key 一致）；第三次探针（2026-09-09，交付修复后）**0 拒绝 · 1 个 bracket [0.75, 0.80] · ts0000 独立复现**。**冻结不追认既有 run**：probe1–4 都在冻结之前跑的，是探针不是验收，正式评定要一次冻结后的运行 |
 | b05 | **叔丁基氯 + OH⁻** | 取代与消除两条通道，各自分步还是协同 | 竞争通道 · C–X 异裂 · **碎片数 2↔3** | 同上 | **`preflight`** —— 格子已建（`b05_tertiary_halide/`），必需门 **7/7** 通过；一个旋钮都没调（与 b04 只差 `tracked_coordinates` 与探针期天花板）。**`blocked`**（2026-09-09）：先因裁决暂停（16% 基覆盖是停线依据），随后第一次探针实测出更硬的阻塞 —— ~~**自同构枚举器不 scale**，`|Aut|=1296` 要 >2×10⁶ 候选 / 19.8 s，gate 9 FAIL~~ —— **已解除（2026-09-22 实测）**：gate 9 **PASS，1149 ms**，必需门 **7/7**。修它的是 2026-09-09 的逐点回溯剪枝，本行的 `blocked` 自那时起就是过期文本。**这一格现在跑得起来**，只差判据条目按新语义落笔（`b05/CRITERIA.md` 仍写「条目待首次探针」） |
 | b06 | 亲电加成底物（待定） | 加成通道的极小结构 | 极性加成 | 同上 | **已暂停**（2026-09-09 裁决，随 b05） |
 | b07 | 环己烯（逆 DA）/ 丁二烯+乙烯（DA） | 碎片数变化，协同 TS 的同步性 | **碎片数 1↔2** · 重原子坐标 | MACE-OFF24 | ~~`blocked`（等 b03）~~ **b03 已是 `fixture` 且判定通过，这个阻塞已过期**（2026-09-22 核）。探针也早绿（见下） |
@@ -87,7 +87,7 @@ b03 的两项工程收尾（`r(O···O)` 几何门已建、OFF24 `side +1` 记�
 **b04–b06 共用一套启用工作**，做一次三格搭车 —— 这是把离子块排在 DA 前面的理由：
 
 - `SearchConfig(charge_sensitive=True, total_charge=-1, multiplicity=1)` **已实测可构造**
-- charge-aware checkpoint **已在机器上**：`/home/ruigengji/MLP/mace/`
+- charge-aware checkpoint **已在机器上**：`<home>/MLP/mace/`
 - ~~但有三处代码缺口~~ **三处缺口都已解决**（2026-09-04/09），见 `b04_sn2_chloride/README.md`：
   域门那条按层归位（是模型适用域声明，不是价键表的错）· `model_type` 走 `--calculator`
   钩子进来 · 电荷由 `_stamped_with_charge` 盖章且冲突拒开跑。**启用工作对 b05/b06 已经备好。**

@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import json
 import numpy as np
 from ase import Atoms
@@ -16,7 +16,7 @@ SK = {"O1": O1, "C1": np.array([-1.19,-0.05,0.0]), "C2": np.array([0.00,-0.80,0.
 pos = dict(SK); pos["Hb"] = O2 + 0.98*(O1-O2)/np.linalg.norm(O1-O2)
 order = ["O1","C1","C2","C3","O2","Hb","H1","H2","H3"]
 atoms = Atoms("OCCCOHHHH", positions=[pos[k] for k in order])
-atoms.calc = mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+atoms.calc = mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                           device="cuda", default_dtype="float64")
 LBFGS(atoms, logfile=None).run(fmax=2e-3, steps=800)
 print(f"relaxed fmax={np.abs(atoms.get_forces()).max():.2e}  E={atoms.get_potential_energy():.6f}")

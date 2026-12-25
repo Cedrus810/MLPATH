@@ -15,7 +15,7 @@ Paths in the following table are relative to the repository root. Historical fil
 | End-to-end sB | `benchmarks/explore_d2/results/2026-11-11/hf6_e2e_summary_sB_v2.json` | Second-seed comparison, including the unresolved b05 order |
 | Mirror audit | `benchmarks/explore_d2/results/2026-11-12/hf6_mirror_match_check.json` | One additional local N1 Dimer reference match |
 | Dimer identity audit | `benchmarks/explore_d2/results/2026-11-12/dimer_identity/summary.json` | Representative grouping, order recheck, and endpoint bond-graph categories |
-| Cross-system interpretation | `docs/HF5_SUMMARY_2026-11-10.md` | Sensitivities, noise definitions, and the original N1 connection assignments |
+| Cross-system interpretation | `docs/archive/HF5_SUMMARY_2026-11-10.md` | Sensitivities, noise definitions, and the original N1 connection assignments |
 | Corrections and execution records | `docs/DONE_LOG.md`, entries dated 8–12 November | Historical settings, subsequent corrections, execution provenance, and endpoint-assignment discrepancy |
 
 Run the following from the repository root to regenerate the numerical evidence with standard-library Python:
@@ -27,7 +27,7 @@ python paper/tools/build_draft_evidence.py
 The `--figures` option additionally requires matplotlib. The existing scientific environment supplies it:
 
 ```sh
-MPLCONFIGDIR=/tmp/mlpath-draft-mpl /home/ruigengji/miniforge3/envs/openmm_dev/bin/python paper/tools/build_draft_evidence.py --figures
+MPLCONFIGDIR=/tmp/mlpath-draft-mpl <home>/miniforge3/envs/openmm_dev/bin/python paper/tools/build_draft_evidence.py --figures
 ```
 
 The script reads five explicit summary files. It does not load a checkpoint, evaluate forces, reconstruct the large journals, reclassify a saddle, or alter a search. The output files are:
@@ -46,7 +46,7 @@ The script reads five explicit summary files. It does not load a checkpoint, eva
 
 ### S2.1. Calculator and electronic state
 
-The calculator factory is `benchmarks/b04_sn2_chloride/calculator.py:polar1`. It selects the local file `/home/ruigengji/MLP/mace/MACE-POLAR-1-M.model` with `model_type="PolarMACE"`. The benchmark records contain a historical checkpoint digest, but this draft has not rehashed the model or established its exact correspondence to a public release. The model-family publication cited in the main text does not by itself resolve that correspondence.
+The calculator factory is `benchmarks/b04_sn2_chloride/calculator.py:polar1`. It selects the local file `<home>/MLP/mace/MACE-POLAR-1-M.model` with `model_type="PolarMACE"`. The benchmark records contain a historical checkpoint digest, but this draft has not rehashed the model or established its exact correspondence to a public release. The model-family publication cited in the main text does not by itself resolve that correspondence.
 
 All HF-6 searches and the saved validation summaries use float32. b04 and b05 have total charge −1 and multiplicity 1. N1 has total charge 0 and multiplicity 1. Molecular inputs and reference artifacts retain atom identities so that permutations, symmetry, and forming/breaking bonds can be assessed separately.
 
@@ -171,7 +171,7 @@ The b04 development runs include repeated execution, changed seed, rigid rotatio
 
 The same-graph ridge heuristic compares adjacent peak-region bond graphs and reduces local-search allocation to apparently unchanged graphs. b05 supplied the original evidence for this expenditure reduction, but b04 and N1 supplied counterexamples. In a later offline replay, comparing the scan start and the relaxed post-peak low point recovered a more useful partition on five existing runs. This is an analysis of previously observed trajectories. It has not been validated as a new frozen search rule on independent runs.
 
-The three proposed general-rule revisions—ridge classification, fixed numerical calibration, and energy-noise definition—remain options in `docs/HF_GENERAL_RULES_OPTIONS_2026-11-12.md`. They were not applied retroactively to these results. A later manuscript version should retain this development cohort separately from any validation under revised rules.
+The three proposed general-rule revisions—ridge classification, fixed numerical calibration, and energy-noise definition—remain options in `docs/archive/HF_GENERAL_RULES_OPTIONS_2026-11-12.md`. They were not applied retroactively to these results. A later manuscript version should retain this development cohort separately from any validation under revised rules.
 
 ## S8. Literature provenance and release status
 

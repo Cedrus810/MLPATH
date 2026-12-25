@@ -51,7 +51,7 @@
   分数只反映"这根轴和最软的分子间运动对得多齐"，与哪两个原子会成键无关（b04 的四个 Cl⁻ 接近方向全在 0.994–1.000）。
 
 > 同日 Codex 的独立核查和预算对照见 [FOLLOWUP_2026-10-09.md](FOLLOWUP_2026-10-09.md)，之后的源码修复（受限软模、方案 B、环内保键交付）
-> 见 [docs/SEARCH_DESIGN_REPAIR_2026-10-09.md](../../../docs/SEARCH_DESIGN_REPAIR_2026-10-09.md)。上面的排序诊断是在这些修复之前做的。
+> 见 docs/archive/SEARCH_DESIGN_REPAIR_2026-10-09.md（本地归档，已作废）。上面的排序诊断是在这些修复之前做的。
 
 ## 全候选粗扫冒烟：`runs/b09_coarse_smoke`（10-09，183，PID 953421，`timeout 900`；log `../results/2026-10-09/b09_coarse_smoke.log`）
 

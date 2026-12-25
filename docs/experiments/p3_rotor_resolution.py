@@ -25,10 +25,10 @@ Two measurements decide it, and both are cheap:
   2. scan the rotor to get its actual barrier, so the ~1.3 meV spread has a name.
 """
 import sys, json
-sys.path.insert(0, "/home/ruigengji/MLPATH/scripts/p3_node_bundle")
-sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+sys.path.insert(0, "<home>/MLPATH/scripts/p3_node_bundle")
+sys.path.insert(0, "<home>/MLPATH/src")
 from _env_guard import guard
-MODEL = "/home/ruigengji/MLPATH/models/MACE-OFF24_medium.model"
+MODEL = "<home>/MLPATH/models/MACE-OFF24_medium.model"
 env = guard(MODEL, label="rotor resolution")
 import numpy as np
 from ase.io import read, write
@@ -43,8 +43,8 @@ factory = lambda: mace_factory(MODEL, device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 calc = factory()
 
-A = read("/home/ruigengji/MLPATH/runs/p3_A_source.extxyz")
-C = read("/home/ruigengji/MLPATH/runs/p3_landscape_full/conf0265.extxyz")
+A = read("<home>/MLPATH/runs/p3_A_source.extxyz")
+C = read("<home>/MLPATH/runs/p3_landscape_full/conf0265.extxyz")
 sym = list(A.symbols)
 OXY = [i for i, s in enumerate(sym) if s == "O"]
 e = sorted(tuple(sorted(x)) for x in encode(A).edges)
@@ -142,8 +142,8 @@ print(f"  to 0.86 deg and the energy difference went to zero.")
 out["rotor_scan_deg_meV"] = [[d, (v - E0) * 1e3] for d, v in scan]
 out["rigid_rotor_barrier_meV"] = barrier
 
-write("/home/ruigengji/MLPATH/runs/p3_A_source_tight.extxyz", tights["A_source"])
-write("/home/ruigengji/MLPATH/runs/p3_conf265_tight.extxyz", tights["conf265"])
-json.dump(out, open("/home/ruigengji/MLPATH/runs/p3_rotor_resolution.json", "w"),
+write("<home>/MLPATH/runs/p3_A_source_tight.extxyz", tights["A_source"])
+write("<home>/MLPATH/runs/p3_conf265_tight.extxyz", tights["conf265"])
+json.dump(out, open("<home>/MLPATH/runs/p3_rotor_resolution.json", "w"),
           indent=1, default=str)
 print("\nwrote runs/p3_rotor_resolution.json and the two tight structures")

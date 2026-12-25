@@ -12,7 +12,7 @@ largest single-atom move, and confirm_minimum on every endpoint rather than trus
 Zero search budget.
 """
 import sys, json
-sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.io import read, write
 from ase.optimize import LBFGS
@@ -21,12 +21,12 @@ from prrs.chemistry import chemical_key, classify_transition, reaction_event_key
 from prrs.config import SearchConfig
 from prrs.runner import curvature_spectrum, floor_residual
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 factory = lambda: mace_factory(MODEL, device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 calc = factory()
 
-A = read("/home/ruigengji/MLPATH/runs/p3_A_chelated.extxyz")
+A = read("<home>/MLPATH/runs/p3_A_chelated.extxyz")
 A.calc = calc
 sym = list(A.symbols)
 OXY = [i for i, s in enumerate(sym) if s == "O"]
@@ -109,7 +109,7 @@ if mins:
           f"drop = {(dbest['E_eV'] - A.get_potential_energy())*1e3:.3f} meV")
     print(f"  matches the 1.50 meV lower conformer seen in the landscape sample: "
           f"{abs(dbest['E_eV'] - (-14637.363922)) < 5e-4}")
-    write("/home/ruigengji/MLPATH/runs/p3_A_source.extxyz", abest)
+    write("<home>/MLPATH/runs/p3_A_source.extxyz", abest)
 
     # Rebuild B from the confirmed source, same ordering, and re-measure the event.
     g = __import__("prrs.state", fromlist=["encode"]).encode(abest)
@@ -144,7 +144,7 @@ if mins:
     print(f"P5'  chelate closed both ends                   {ok_p5}"
           f"  ({dbest['r_OO']:.3f} / {dB['r_OO']:.3f} A)")
     print(f"     dE(B-A) = {(dB['E_eV']-dbest['E_eV'])*1e3:.3f} meV")
-    write("/home/ruigengji/MLPATH/runs/p3_B_source.extxyz", B)
+    write("<home>/MLPATH/runs/p3_B_source.extxyz", B)
     json.dump(dict(A_saddle_lam1=float(lam[neg_idx[0]]),
                    negative_mode_ring_fraction=float((amp[ring]**2).sum()/(amp**2).sum()),
                    negative_mode_top_atoms=[[int(i), sym[i], float(amp[i])] for i in order[:8]],
@@ -153,6 +153,6 @@ if mins:
                    event_forward=evf["key"], event_reverse=evr["key"],
                    broken=evf["broken"], formed=evf["formed"],
                    dE_meV=(dB["E_eV"]-dbest["E_eV"])*1e3),
-              open("/home/ruigengji/MLPATH/runs/p3_source_prep.json", "w"),
+              open("<home>/MLPATH/runs/p3_source_prep.json", "w"),
               indent=2, default=str)
     print("\nwrote runs/p3_source_prep.json, p3_A_source.extxyz, p3_B_source.extxyz")

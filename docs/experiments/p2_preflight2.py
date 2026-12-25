@@ -1,7 +1,7 @@
 """Full P1'-P4' re-run after source preparation. Not just n_minus: fixing A moved it, and a
 conformational change can move the stereochemistry key, the event key and the energy gap
 too, so every gate is evaluated again on the structures that will actually be used."""
-import sys, json; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys, json; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from ase.io import read, write
@@ -12,7 +12,7 @@ from prrs.config import SearchConfig
 from prrs.runner import confirm_minimum, floor_residual
 from prrs.state import encode
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 CFG = SearchConfig(quench_fmax_eV_A=0.002)
 NAMES = ["O1","C1","C2","C3","O2","Hb","H1","H2","Cm","Hm1","Hm2","Hm3"]

@@ -5,7 +5,7 @@ chemical node, so the two tautomers must first be shown to be (a) the intended s
 (b) real minima, and (c) distinguishable by the key. If any of that is untrue the run would
 be testing the wrong thing.
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from ase.io import write
@@ -16,7 +16,7 @@ from prrs.config import SearchConfig
 from prrs.runner import curvature_spectrum, floor_residual
 from prrs.state import encode
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 O1, O2 = np.array([-1.10, 1.15, 0.0]), np.array([1.24, 1.28, 0.0])

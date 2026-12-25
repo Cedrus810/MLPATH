@@ -4,13 +4,13 @@ The search is a long chain of single-point evaluations on a 12-atom molecule. Th
 worst possible shape for a GPU: almost none of the 35 ms per call is arithmetic. Before
 proposing anything, measure the per-call floor and what a batched forward pass costs.
 """
-import sys, time; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys, time; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np, torch
 from ase.io import read
 from mace.calculators import MACECalculator
 from prrs.calculators import mace_factory
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 atoms = read("p2_input.extxyz")
 calc = MACECalculator(model_paths=MODEL, device="cuda", default_dtype="float64")
 atoms.calc = calc

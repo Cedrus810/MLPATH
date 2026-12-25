@@ -1,7 +1,7 @@
 # b04 怎么跑
 
 **2026-09-04 的这一次是探针，不是验收** —— `CRITERIA.md` 尚未冻结。
-套件规矩允许判据冻结之前跑探针（`docs/P3_BENZOYLACETONE_PROBES.md` 就是这个形状，
+套件规矩允许判据冻结之前跑探针（`docs/archive/P3_BENZOYLACETONE_PROBES.md` 就是这个形状，
 378 行里没有一条是验收结果）；跑它是为了知道判据该怎么写。
 
 ## 输入
@@ -36,7 +36,7 @@ PYTHONPATH=$PWD:$PWD/src python -m prrs search \
 ```
 
 `PYTHONPATH` 要同时含仓库根（为了 `benchmarks.` 这个包路径）与 `src`
-（`prrs` 未安装，见 `docs/SESSION_2026-09-04.md` 的技术债一节）。
+（`prrs` 未安装，见 `docs/archive/SESSION_2026-09-04.md` 的技术债一节）。
 
 **计算都在 183 上跑**（用户 2026-09-09），所以实际用的是这一行：
 
@@ -74,7 +74,7 @@ probe2 与 probe3 的"逐字段相同"就是拿这两份比的。
 ## 2026-09-04 那次探针
 
 `runs/b04_probe`，MACE-POLAR-1-M，96 trials 预算，起于 21:23，
-在 `korakuen@192.168.0.183` 后台运行（`setsid`，PPID=1）。
+在 `<user>@<gpu-host>` 后台运行（`setsid`，PPID=1）。
 **结果尚未评定** —— 探针要回答的是三件事，都不是"通过没有"：
 
 1. 搜索能不能在两碎片阴离子体系上跑完
@@ -89,7 +89,7 @@ probe2 与 probe3 的"逐字段相同"就是拿这两份比的。
 
 **这是 b04 第一次在冻结判据下跑的运行。** probe1–4 都在冻结之前，是探针不是验收。
 
-跑在 kasuga02（`korakuen@192.168.0.183`），走 `env/BASELINE.md` 的跨机协议：先核两机
+跑在 <host-b>（`<user>@<gpu-host>`），走 `env/BASELINE.md` 的跨机协议：先核两机
 md5（两个坑各踩一次 —— `ssh 不 cd`、locale 排序差异 —— 核完两机逐字节一致），
 再在那边跑 digest（332 文件 / 2136 帧 / 4 事件对，**零差异**）与 pytest（两机同为
 `416 passed, 1 skipped, 9 xfailed`），最后才起跑。

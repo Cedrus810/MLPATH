@@ -52,7 +52,7 @@ Cl⁻ + CH₃Cl     → 同上
 实测电荷响应 gate 4）—— 那才是域证据该待的地方。
 身份层怎么说仍然逐条记录（`stereo_unresolved`），只是不再是否决。
 **`chemical_key` 一字未改，digest 零差异，不需要 `--allow`。**
-彻底重做 VALENCE 已另立为身份协议研究，不阻塞主线（`docs/DECISIONS_PENDING.md`）。
+彻底重做 VALENCE 已另立为身份协议研究，不阻塞主线（`docs/archive/DECISIONS_PENDING.md`）。
 
 ### 缺口 2 —— `mace_factory` 装不了 charge-aware 模型（**阻塞**）
 

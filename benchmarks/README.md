@@ -4,7 +4,7 @@
 
 叫 benchmarks 不叫 dataset，是因为在 run 存在之前这里**没有数据**。装的是**问题**：
 结构、配置、判据、前置门。判据先于数据冻结是这个项目的核心纪律
-（`docs/HANDOFF.md` §2），`dataset` 一词会把这个次序读反，而且这个项目满篇在讲
+（`docs/archive/HANDOFF.md` §2），`dataset` 一词会把这个次序读反，而且这个项目满篇在讲
 MLP 的**训练域**，那个词已经被占用了。
 
 也不叫 examples：这些不是示范，是有 pass/fail 的门。示范那一格是 `runs/demo`。
@@ -29,7 +29,7 @@ bNN_<slug>/
   reference.json   文献值，一律标注 literature_unverified_here
 ```
 
-这个形状不是新发明。`docs/P2_OXOBUTANAL_ACCEPTANCE.md` + `docs/experiments/p2_check.py`
+这个形状不是新发明。`docs/archive/P2_OXOBUTANAL_ACCEPTANCE.md` + `docs/experiments/p2_check.py`
 已经是它了 —— 这里只是把它固定下来，省得每一格重新长一遍，也省得下一个人
 去猜 P1 和 P2 为什么长得不一样。
 
@@ -37,15 +37,15 @@ bNN_<slug>/
 
 ## 规矩
 
-继承 `docs/HANDOFF.md` §2 的全部内容，另加四条属于这个套件的：
+继承 `docs/archive/HANDOFF.md` §2 的全部内容，另加四条属于这个套件的：
 
 1. **preflight 先于判据，判据先于运行。**
    preflight 回答的是"判据能被写出来之前必须先知道的东西" —— 模型在这个化学上
    有没有意义、门会不会一律拒绝、要找的中间体在这个相里存不存在。
-   `docs/P3_BENZOYLACETONE_PROBES.md` 是这类文档的范本：378 行，**没有一条是验收结果**。
+   `docs/archive/P3_BENZOYLACETONE_PROBES.md` 是这类文档的范本：378 行，**没有一条是验收结果**。
 
 2. **判据只写这一格声明负责的量。**
-   `docs/HANDOFF.md` §5 已经划定：**PRRS 只负责 TS 在哪里、产物是什么。**
+   `docs/archive/HANDOFF.md` §5 已经划定：**PRRS 只负责 TS 在哪里、产物是什么。**
    势垒和虚频的绝对值是势能面的属性，不是搜索方法的属性。
    SN2 探针实测过这条边界的必要性：两个 charge-aware 模型在同一个反应上
    身份层逐字段一致，而过渡区的能量差 2.9 倍、最低本征值差 12.8 倍
@@ -96,10 +96,10 @@ bNN_<slug>/
    所以这条轴的三个答案是 **分步 / 协同 / `unanswered`**，不是两个。
 
    这条不是洁癖。PRRS 的设计前提就是不预设反应坐标、不预设产物、不从 TS 猜起
-   （`docs/HANDOFF.md` §1）。把一个人为的分步方案写进前置，等于把这个方法
+   （`docs/archive/HANDOFF.md` §1）。把一个人为的分步方案写进前置，等于把这个方法
    专门拒绝接受的那种输入从后门塞回去 —— 而且它会自我实现：
    给定一个"应该在那里"的中间体，扫描的幅度和方向都会围着它设计。
-   `docs/HANDOFF.md` §2 那条"旋钮先验证再设计实验"说的是同一件事。
+   `docs/archive/HANDOFF.md` §2 那条"旋钮先验证再设计实验"说的是同一件事。
 
    直接后果：**SN1 与 SN2 不是两格，E1 与 E2 也不是。**
    它们是同一底物上"分步还是协同"这一个问题的两个标签，
@@ -108,7 +108,7 @@ bNN_<slug>/
 6. **本征值只在**已测量过**驻点性的几何上**才是频率。**
 
    ω² = λ/μ 要求驻点。**Hessian 是不是解析的与此无关** ——
-   非驻点上的解析 Hessian 精确且无意义。`docs/HANDOFF.md` §4 的刚体地板
+   非驻点上的解析 Hessian 精确且无意义。`docs/archive/HANDOFF.md` §4 的刚体地板
    量化的正是这件事：`ẋᵀHẋ = ω²(g·x⊥)`，**曲率正比于残余梯度**；
    那条对转动成立，对反应坐标同样成立。
 

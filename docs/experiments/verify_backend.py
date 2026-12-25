@@ -1,5 +1,5 @@
 """Does the new analytic path actually engage on MACE, and what does it cost?"""
-import sys, time; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys, time; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.build import molecule
 from ase.optimize import LBFGS
@@ -8,7 +8,7 @@ from prrs.config import SearchConfig
 from prrs.runner import curvature_spectrum, response_curvature
 from prrs.reliability import GuardedCalculator
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 factory = lambda: mace_factory(MODEL, device="cuda", default_dtype="float64")
 atoms = molecule("CH3CH2OH"); atoms.calc = factory()
 LBFGS(atoms, logfile=None).run(fmax=1e-4, steps=500)

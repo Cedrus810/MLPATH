@@ -8,7 +8,7 @@ admissible_bond_orders resolves a Kekule pair. Both are measured here at zero se
 budget. Everything printed is a capability number, not an acceptance result.
 """
 import sys, time, json
-sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from ase.optimize import LBFGS
@@ -21,7 +21,7 @@ from prrs.chemistry import (chemical_key, classify_transition, reaction_event_ke
 from prrs.config import SearchConfig
 from prrs.runner import curvature_spectrum, floor_residual
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 factory = lambda: mace_factory(MODEL, device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 
@@ -102,5 +102,5 @@ for x, y in (("A_phenyl_enol", "B_methyl_enol"), ("A_phenyl_enol", "K_diketone")
     dE = (relaxed[y].get_potential_energy() - relaxed[x].get_potential_energy())*1e3
     print(f"    dE(y-x)            {dE:.3f} meV")
 
-json.dump(out, open("/home/ruigengji/MLPATH/runs/p3_capability_probe.json", "w"), indent=2, default=str)
+json.dump(out, open("<home>/MLPATH/runs/p3_capability_probe.json", "w"), indent=2, default=str)
 print("\nwrote runs/p3_capability_probe.json")

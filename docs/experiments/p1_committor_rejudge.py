@@ -29,7 +29,7 @@ from prrs.network import Registry  # noqa: E402
 from prrs.runner import wilson_interval  # noqa: E402
 
 RUN = ROOT / "runs" / "p1_committor1"
-MODEL = "/home/ruigengji/MLP/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/MLP/mace/MACE-OFF24_medium.model"
 
 
 def main():

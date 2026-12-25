@@ -38,6 +38,6 @@ print("ring order (C1=C2,C3..C6):", ring)
 b1 = tuple(sorted((ring[2], ring[3])))
 b2 = tuple(sorted((ring[4], ring[5])))
 print("breaking bonds:", b1, lengths[b1], "|", b2, lengths[b2])
-np.save("/tmp/claude-1000/-home-ruigengji-MLPATH/f74de3f6-4a7e-4dbb-aed5-a3d30f6fe292/scratchpad/rda_pos.npy", atoms.positions)
-open("/tmp/claude-1000/-home-ruigengji-MLPATH/f74de3f6-4a7e-4dbb-aed5-a3d30f6fe292/scratchpad/rda_meta.txt","w").write(
+np.save("/tmp/claude-1000/-home-<user>-MLPATH/f74de3f6-4a7e-4dbb-aed5-a3d30f6fe292/scratchpad/rda_pos.npy", atoms.positions)
+open("/tmp/claude-1000/-home-<user>-MLPATH/f74de3f6-4a7e-4dbb-aed5-a3d30f6fe292/scratchpad/rda_meta.txt","w").write(
     f"{''.join(sym)}\n{b1}\n{b2}\n{ring}\n{atoms.get_potential_energy()}\n")

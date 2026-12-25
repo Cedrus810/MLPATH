@@ -1,6 +1,6 @@
 # b04 的 QM 复核：PRRS 找到的 TS 经 QM 精化 + IRC 确认
 
-2026-09-04 · ORCA 6.1.1 on kasuga02 · r2SCAN-3c / TightSCF / 32 核 · 总电荷 −1
+2026-09-04 · ORCA 6.1.1 on <host-b> · r2SCAN-3c / TightSCF / 32 核 · 总电荷 −1
 
 **起点是 PRRS 自己找到的 TS**（`runs/b04_probe2_openceiling/ts_candidates/ts0000.extxyz`，
 在 MACE-POLAR-1-M 面上，`min_mode_following`，解析 Hessian order 1）。

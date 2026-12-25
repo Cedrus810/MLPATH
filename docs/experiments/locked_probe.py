@@ -6,7 +6,7 @@ CONFORMATIONAL coordinate -- the run's own microstates include the rotated-out O
 0.36 eV up -- so recording its orientation as configurational parity violates the rule the
 key already states for itself. Stiffness says which is which; a bond length cannot.
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.io import read
 from ase.data import covalent_radii
@@ -18,7 +18,7 @@ from prrs.reliability import GuardedCalculator
 from prrs.runner import torsion_response
 from prrs.state import encode
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 names = {0:"O1",1:"C1",2:"C2",3:"C3",4:"O2",5:"Hb",6:"H1",7:"H2",8:"H3"}

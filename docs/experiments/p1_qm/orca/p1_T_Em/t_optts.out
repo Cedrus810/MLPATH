@@ -172,7 +172,7 @@ interface, adapt or use parts of their codes:
 
   ***********************************
   * Starting time: Fri Sep  4 20:43:28 2026
-  * Host name:     kasuga02
+  * Host name:     <host-b>
   * Process ID:    77047
   * Working dir.:  /tmp/p1_T_Em
   ***********************************
@@ -197,7 +197,7 @@ WARNING: Geometry Optimization
          For restart on a previous wavefunction, please use MOREAD
 
 Using external energy/gradient program given in input:
-  "/home/ruigengji/MLPATH/scripts/mace_engrad.sh"
+  "<home>/MLPATH/scripts/mace_engrad.sh"
 
 
 WARNING: four-center integrals in TRAH must be done with SHARK!
@@ -209,7 +209,7 @@ WARNING: four-center integrals in TRAH must be done with SHARK!
 ================================================================================
 NAME = t_optts.inp
 |  1> ! ExtOpt OptTS
-|  2> %method ProgExt "/home/ruigengji/MLPATH/scripts/mace_engrad.sh" end
+|  2> %method ProgExt "<home>/MLPATH/scripts/mace_engrad.sh" end
 |  3> * xyzfile 0 1 g.xyz
 |  4> 
 |  5>                          ****END OF INPUT****
@@ -350,7 +350,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.040904224635   120.68895874   180.00000085
  H      4   3   2     2.065341854690   116.43312848   180.00000000
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   ... 
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   ... 
 
 
 External program completed successfully in 24.167 sec
@@ -595,7 +595,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     1.990194969650   122.83979435   184.29665558
  H      4   3   2     2.014632598944   113.26535470   180.63458661
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 18.262 sec
 ------------------------------------------------------------------------------
@@ -816,7 +816,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.002232189210   125.27534875   180.96472815
  H      4   3   2     2.031433888529   111.06823609   177.55299348
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 19.021 sec
 ------------------------------------------------------------------------------
@@ -1037,7 +1037,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.017518269205   124.18233925   181.23372704
  H      4   3   2     2.047848032035   113.40618420   178.41183453
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 25.829 sec
 ------------------------------------------------------------------------------
@@ -1257,7 +1257,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.025602935239   123.78434468   180.36388060
  H      4   3   2     2.054241393075   115.23122220   178.49078864
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 17.668 sec
 ------------------------------------------------------------------------------
@@ -1477,7 +1477,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.036723611151   123.20657929   177.07914802
  H      4   3   2     2.061604061778   118.48335519   177.58022890
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 17.158 sec
 ------------------------------------------------------------------------------
@@ -1695,7 +1695,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.036730573005   122.41038188   175.90584485
  H      4   3   2     2.060326942909   119.90452153   178.10277420
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 25.911 sec
 ------------------------------------------------------------------------------
@@ -1913,7 +1913,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.036623327375   122.44524171   177.95412931
  H      4   3   2     2.060691317312   120.37935850   179.56505249
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 17.258 sec
 ------------------------------------------------------------------------------
@@ -2131,7 +2131,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.037533764142   122.29308820   182.19108306
  H      4   3   2     2.060841170903   120.24109026   180.40362307
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 22.953 sec
 ------------------------------------------------------------------------------
@@ -2348,7 +2348,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.036899299418   122.38320588   179.94042523
  H      4   3   2     2.060517485326   120.46970419   180.05668644
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 25.206 sec
 ------------------------------------------------------------------------------
@@ -2565,7 +2565,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.036931046441   122.42081162   179.93411232
  H      4   3   2     2.060357867876   120.52152174   179.99610965
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 18.009 sec
 ------------------------------------------------------------------------------
@@ -2786,7 +2786,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.037016907656   122.45960882   179.88045917
  H      4   3   2     2.060364560575   120.52709501   179.96233211
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 19.346 sec
 ------------------------------------------------------------------------------
@@ -3007,7 +3007,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.037049104034   122.48281427   179.89795216
  H      4   3   2     2.060339422017   120.53592259   179.95573992
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   > t_optts.lastext ...  done
 
 External program completed successfully in 25.395 sec
 ------------------------------------------------------------------------------
@@ -3229,7 +3229,7 @@ INTERNAL COORDINATES (A.U.)
  H      3   2   1     2.037070340821   122.50032191   179.92059716
  H      4   3   2     2.060326980654   120.54068152   179.95341170
 
-Calling /home/ruigengji/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   ... 
+Calling <home>/MLPATH/scripts/mace_engrad.sh t_optts_EXT.extinp.tmp   ... 
 
 
 External program completed successfully in 17.587 sec

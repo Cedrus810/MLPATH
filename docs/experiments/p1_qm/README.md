@@ -1,6 +1,6 @@
 # P1 丙二醛的 T[E_QM]：冻结了七个月的 419 meV 第一次有了参照
 
-2026-09-04 · ORCA 6.1.1 on `kasuga02`（`scripts/orca_remote.sh`）
+2026-09-04 · ORCA 6.1.1 on `<host-b>`（`scripts/orca_remote.sh`）
 · 实现树 `23179deadf657452`（本轮**未改** `src/prrs/`）
 
 **这份文档不是验收结果，也不推翻 P1 的 13/13。** 它建立的是
@@ -210,7 +210,7 @@ T[E_m]    vs  T[E_QM]     ← 模型准不准         ← 上一节
 ## IRC：双向路径与端点核验（2026-09-04）
 
 **IRC 在本项目里第一次真正执行。** `PRRS_STATUS.md` §3.7 要求存在性与生效由执行证实，
-在此之前只有文档。ORCA 6.1.1 on kasuga02，`! r2SCAN-3c TightSCF IRC`，
+在此之前只有文档。ORCA 6.1.1 on <host-b>，`! r2SCAN-3c TightSCF IRC`，
 `InitHess calc_anfreq`，32 核，**21 分 5 秒**，31 个路径点，`THE IRC HAS CONVERGED`。
 
 两侧端点各自 `OPT FREQ`：**虚频 0 / 0**，都是真极小。

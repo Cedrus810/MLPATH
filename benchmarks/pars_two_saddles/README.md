@@ -26,7 +26,7 @@ separately. Equal candidate counts alone are not called equal compute budgets.
 Run from the repository root in the declared science environment:
 
 ```sh
-/home/ruigengji/miniforge3/envs/openmm_dev/bin/python \
+<home>/miniforge3/envs/openmm_dev/bin/python \
   benchmarks/pars_two_saddles/run.py --output runs/my_two_saddles
 ```
 
@@ -53,4 +53,4 @@ checked downhill steps. These were runner corrections; potential, pool,
 budget and acceptance thresholds in the frozen protocol were not retuned.
 
 Results and remaining molecular gates are recorded in
-[the repair record](../../docs/MAJOR_FIXES_2026-10-04.md).
+the repair record（本地归档，已作废）.

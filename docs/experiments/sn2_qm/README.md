@@ -1,6 +1,6 @@
 # SN2 的 T[E_QM]：Cl⁻ + CH₃Cl 的 QM 参照
 
-2026-09-04 · ORCA 6.1.1 on `kasuga02`（korakuen@192.168.0.183，80 核，NFS 共享 `/home/ruigengji`）
+2026-09-04 · ORCA 6.1.1 on `<host-b>`（<user>@<gpu-host>，80 核，NFS 共享 `<home>`）
 · 实现树 `23179deadf657452`（本轮**未改** `src/prrs/`）
 
 **这份文档不是验收结果。** 它建立的是 `benchmarks/README.md` 规矩 2 里那个拆分的第二行：
@@ -89,4 +89,4 @@ omol-0 是 10.5。两者的复合物结合能都在 1 kcal 以内。
 
 远端 `/tmp/sn2_T_QM/`（本地 scratch，非 NFS）。几何导出在本目录的 `*.xyz`。
 输入文件的关键词逐字记在上表。ORCA 二进制
-`/home/korakuen/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2`，`PAL32`。
+`<remote-home>/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2`，`PAL32`。

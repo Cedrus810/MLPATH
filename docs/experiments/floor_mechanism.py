@@ -5,7 +5,7 @@ second order (chord vs arc), so the finite-difference transverse element is not 
 ~ E''(r) delta^2 / (2 r^2). Prediction: the fd floor scales as step^2 and the analytic
 floor does not scale at all.
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from prrs.calculators import double_well_factory

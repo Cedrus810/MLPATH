@@ -2,7 +2,7 @@
 
 日期：2026-11-13。状态：**设计 v0.1；未实施、未启动模型/QM 计算，未冻结正式运行。**
 
-依据：[论文初稿](MLPATH_MainText.md)、[SI](MLPATH_SI.md)、[HF-5 小结](../docs/HF5_SUMMARY_2026-11-10.md)、[HF-6 小结](../docs/HF6_SUMMARY_2026-11-12.md)、[10-13 评估协议](../docs/EVALUATION_PROTOCOL_DESIGN_2026-10-13.md)及[通用规则选项](../docs/HF_GENERAL_RULES_OPTIONS_2026-11-12.md)。旧协议、运行和初稿数据保持原状。本设计提出首篇 HF 搜索的执行范围，不自动增加旧协议中的 D0/D1、PARS 或动力学比较。
+依据：[论文初稿](MLPATH_MainText.md)、[SI](MLPATH_SI.md)、HF-5 小结（本地归档，已作废）、HF-6 小结（本地归档，已作废）、[10-13 评估协议](../docs/EVALUATION_PROTOCOL_DESIGN_2026-10-13.md)及通用规则选项（本地归档，已作废）。旧协议、运行和初稿数据保持原状。本设计提出首篇 HF 搜索的执行范围，不自动增加旧协议中的 D0/D1、PARS 或动力学比较。
 
 ## 1. 要回答的三个问题
 

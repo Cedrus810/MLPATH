@@ -19,7 +19,7 @@ after it. Cost is exponential in d: at R = 0.5 A and delta = 0.1 A the grid spac
 2*delta/sqrt(3) = 0.115 A, so the ball holds a few hundred points and each one is a
 quench. Raising delta is cheaper and weaker; both facts belong in the record.
 
-Needs the POLAR-1 checkpoint: run on kasuga02, not yayoi.
+Needs the POLAR-1 checkpoint: run on <host-b>, not <cluster>.
 
     python docs/experiments/b04_completeness_audit.py [minimum.extxyz]
 """

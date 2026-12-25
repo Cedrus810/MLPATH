@@ -13,7 +13,7 @@ second derivative d²E/dΔ² near Δ=0 in eV/A² -- the magnitude the curvature 
 cap must bracket -- together with the gradient |dE/dΔ| in eV/A, which the tolerance
 must be able to see. From those numbers the thresholds are SET, not guessed.
 
-Needs the MACE checkpoint (POLAR-1): run on kasuga02, not yayoi. Usage:
+Needs the MACE checkpoint (POLAR-1): run on <host-b>, not <cluster>. Usage:
 
     python docs/experiments/b05_fragment_translation_measurement.py
 

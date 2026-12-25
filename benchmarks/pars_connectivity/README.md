@@ -6,7 +6,7 @@ one of these saddles as proof of direct connectivity: each saddle descends
 to the intermediate minimum and only one outer minimum.
 
 ```sh
-PYTHONPATH=pars/src /home/ruigengji/miniforge3/envs/openmm_dev/bin/python \
+PYTHONPATH=pars/src <home>/miniforge3/envs/openmm_dev/bin/python \
   benchmarks/pars_connectivity/run.py --output runs/new_connectivity_counterexample.json
 ```
 
@@ -22,11 +22,11 @@ minimum witnesses, identifies the intermediate basin and refuses the barrier.
 
 These are engineering checks on an analytic external field, not molecular or
 QM evidence, and Cartesian downhill descent is not mass-weighted IRC.
-See [implementation, limits and budgets](../../docs/CONNECTIVITY_FIX_2026-10-04.md).
+See implementation, limits and budgets（本地归档，已作废）.
 
 An additional narrow-well counterexample is available in `resolution.py`:
 the 0.05 A signed kick skips a 0.002 A wide intermediate well. Actual exported
 `7d299d5` sources accept the apparent outer-minimum connection; the finer replay
 finds the intermediate and refuses it. Records are in `results/2026-10-05/`.
-See [resolution check and costs](../../docs/CONNECTIVITY_RESOLUTION_2026-10-05.md).
+See resolution check and costs（本地归档，已作废）.
 Two tested resolutions are numerical evidence, not continuous IRC proof.

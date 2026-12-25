@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PYTHON = "/home/ruigengji/miniforge3/envs/openmm_dev/bin/python"
+PYTHON = "<home>/miniforge3/envs/openmm_dev/bin/python"
 NO_MPS = {"CUDA_MPS_PIPE_DIRECTORY": "/tmp/claude-1000/mps-absent"}
 
 KERNEL = '''

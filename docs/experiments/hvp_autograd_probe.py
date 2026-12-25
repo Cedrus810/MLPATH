@@ -3,7 +3,7 @@ import time, numpy as np, torch
 from ase.build import molecule
 from mace.calculators import MACECalculator
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 DEV = "cuda"
 rng = np.random.default_rng(0)
 

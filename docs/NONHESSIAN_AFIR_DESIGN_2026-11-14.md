@@ -1,6 +1,6 @@
 # Non-Hessian AFIR：反应逻辑沿用 AFIR，TS 与 IRC 用本项目的 E/F 方法——设计稿（第 3 版）
 
-日期：2026-11-14。（2026-11-26 指针：§4.2 的 TS 定位器已由 [TS 定位设计](TS_LOCATOR_DESIGN_2026-11-19.md) 的成键窗口版取代为默认，用户 11-26「可以 可以」；§4.2 原文保留，HF 内核作对照臂。本文其余条目未改。）状态：**用户审定（2026-11-14「可以 就这么施工」）**，已登记进项目 `CLAUDE.md`；第一阶段（MC-AFIR）施工计划 [PLAN_AFIR_MC_2026-11-14.md](PLAN_AFIR_MC_2026-11-14.md)。
+日期：2026-11-14。（2026-11-26 指针：§4.2 的 TS 定位器已由 [TS 定位设计](TS_LOCATOR_DESIGN_2026-11-19.md) 的成键窗口版取代为默认，用户 11-26「可以 可以」；§4.2 原文保留，HF 内核作对照臂。本文其余条目未改。）状态：**用户审定（2026-11-14「可以 就这么施工」）**，已登记进项目 `CLAUDE.md`；第一阶段（MC-AFIR）施工计划 PLAN_AFIR_MC_2026-11-14.md（本地归档，已作废）。
 版本：第 1 版被退回（"你写的太粗了"）；第 2 版把路径生成也改成了位移控制，违背用户 11-14 的界定（下面最后一条原话），本版改正。
 
 ## 必读（开工前全部读完）
@@ -8,8 +8,8 @@
 - 本文 §1 的分工表：哪些照搬 AFIR，哪些是本项目自己的。
 - Maeda, Harabuchi, Takagi, Taketsugu, Morokuma, Chem. Rec. 2016, 16, 2232（[北大机构库 PDF](https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/67240/1/Maeda_ChemRec_MS_6427.pdf)）§2.1–2.4：AFIR 函数、γ、AFIR 路径、MC-AFIR、SC-AFIR、导航与停止。本设计的"反应逻辑"出处。
 - Maeda et al., J. Comput. Chem. 2018, 39, 233（GRRM17，[PMC5765425](https://pmc.ncbi.nlm.nih.gov/articles/PMC5765425/)）：路径终止条件、早弃、路径身份、跳过远距原子对的阈值、各步默认算 Hessian 的频率。
-- `docs/TS_HESSIAN_FREE_DESIGN_RECORD_2026-10-24.md` §2、§5、§6：Hessian-free 的边界与反力零点内核（本设计的 TS 部分）。
-- `docs/ALGORITHM_DEFECTS_2026-11-14.md`：要解决的结构缺陷 A（发射点按几何枚举）与 C（单坐标束缚）。
+- `docs/archive/TS_HESSIAN_FREE_DESIGN_RECORD_2026-10-24.md` §2、§5、§6：Hessian-free 的边界与反力零点内核（本设计的 TS 部分）。
+- `docs/archive/ALGORITHM_DEFECTS_2026-11-14.md`：要解决的结构缺陷 A（发射点按几何枚举）与 C（单坐标束缚）。
 
 ## 用户原话（逐字）
 
@@ -31,8 +31,8 @@
 前提（用户 11-14）：MLP 给的能量和力可靠，Hessian 不可靠，所以只能绕开。这是本方法的出发点，不在本项目里另作论证：MLP 的 Hessian 若可靠，把 MLP 接进 GRRM 早已有人做成；训练 Hessian 本身就很困难（用户另一个项目的经验）。"便宜"是附带的好处，不是理由。
 
 本项目里已经遇到的表现（fp32 POLAR-1，数字见所引文档）：
-- 解析 Hessian 与有限差分的交叉核验偏差贴着 1% 门限：b05 中位 0.0065–0.012、20–60% 超限；回退的 fd Hessian 在 fp32 下更差，被刚体模门拦下；b04 的 6 个事件有 3 个因此阶数未决（`docs/TODO.md` 第 12 条）。
-- "内部模复核不一致"使阶数在重算之间摆动：HF-6 第一阶段 N1 的 Dimer 一阶数 20 → 28（fp32 求值不逐位重复；`docs/HF6_SUMMARY_2026-11-12.md` §5）。
+- 解析 Hessian 与有限差分的交叉核验偏差贴着 1% 门限：b05 中位 0.0065–0.012、20–60% 超限；回退的 fd Hessian 在 fp32 下更差，被刚体模门拦下；b04 的 6 个事件有 3 个因此阶数未决（`docs/archive/TODO.md` 第 12 条）。
+- "内部模复核不一致"使阶数在重算之间摆动：HF-6 第一阶段 N1 的 Dimer 一阶数 20 → 28（fp32 求值不逐位重复；`docs/archive/HF6_SUMMARY_2026-11-12.md` §5）。
 - 11-12 冒烟：`descend_saddle` 在 N1 一个鞍点上两侧都停在 Hessian 相关的门（`internal_mode_recheck_disagrees`、`fmax_not_reached_after_polish`），给不出端点（DONE_LOG 11-12）。
 - 10-24 F1：旧精修器 `follow_min_mode` 在完整谱不可用时直接失败（HF 设计记录 §4 F1）。
 
@@ -89,7 +89,7 @@ R0 = 3.8164 Å, ε = 1.0061 kJ/mol（Ar–Ar LJ）
 > 这样：∂q/∂r_ij = c_ij > 0
 
 - 适用：SC-AFIR 路径的力项，F = E + ρα·q（取代上面式 1 第二项中随几何变化的加权平均）。同一条路径的 TS 括区与内核也用这个 q 作坐标（§4.2 中的 ρ_AB 换成 q）。
-- 原因（证据见 `docs/AFIR_PUSH_OPTIONS_2026-11-15.md` §1–§2）：原式 ∂ρ/∂r_ij ∝ ω_ij(6ρ/r_ij − 5)，最近的一对自我强化，r_ij > 1.2ρ 的对被拉开；N1 上 ρ 塌到一对 H···H、把 DA 成键 C–C 拉开。
+- 原因（证据见 `docs/archive/AFIR_PUSH_OPTIONS_2026-11-15.md` §1–§2）：原式 ∂ρ/∂r_ij ∝ ω_ij(6ρ/r_ij − 5)，最近的一对自我强化，r_ij > 1.2ρ 的对被拉开；N1 上 ρ 塌到一对 H···H、把 DA 成键 C–C 拉开。
 - MC-AFIR 未在此决定中，仍用原式。
 
 ### 2.2 SC-AFIR 只推被选中的原子对；TS 定位坐标与推力解耦（用户 2026-11-15 决定，取代 §2.1 作默认）

@@ -9,7 +9,7 @@ produced the wrong verdict in the first place. A lower-energy endpoint is only u
 if it is still A -- same chemical key, same proton host, same tautomer -- and if both sides
 land in B or elsewhere, the benchmark does not have an A and that is the finding.
 """
-import sys, json; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys, json; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from ase.io import write
@@ -20,7 +20,7 @@ from prrs.config import SearchConfig
 from prrs.runner import confirm_minimum, curvature_spectrum, floor_residual
 from prrs.state import encode
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 CFG = SearchConfig(quench_fmax_eV_A=0.002)
 FMAX, STEPS = 2e-3, 1000

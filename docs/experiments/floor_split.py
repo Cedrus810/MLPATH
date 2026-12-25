@@ -9,7 +9,7 @@ E(R(s)x) = E(x) twice gives
 so a rotational Rayleigh quotient is O(|g|) and says nothing about model quality until
 that term is removed. Prediction tested against the measured floor here.
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase.io import read
 from ase.optimize import LBFGS
@@ -17,7 +17,7 @@ from prrs.calculators import mace_factory
 from prrs.config import SearchConfig
 from prrs.runner import _trivial_modes, _mass_weighted_hessian
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 
 def report(atoms, label):
@@ -47,7 +47,7 @@ def report(atoms, label):
         print(f"{i:>6} {measured:>13.3e} {predicted:>18.3e} {measured - predicted:>13.3e}"
               f"  {'trans' if translation else 'rot'}")
 
-atoms = read("/home/ruigengji/MLPATH/runs/e2e_ethanol/input.extxyz")
+atoms = read("<home>/MLPATH/runs/e2e_ethanol/input.extxyz")
 atoms.calc = factory()
 report(atoms, "P0 source structure as stored")
 LBFGS(atoms, logfile=None).run(fmax=1e-4, steps=500)

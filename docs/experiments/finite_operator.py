@@ -16,7 +16,7 @@ from ase.optimize import LBFGS
 from ase.constraints import FixInternals
 from mace.calculators import MACECalculator
 
-calc = MACECalculator(model_paths="/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+calc = MACECalculator(model_paths="<home>/.cache/mace/MACE-OFF24_medium.model",
                       device="cuda", default_dtype="float64")
 atoms = molecule("CH3CH2OH"); sym = atoms.get_chemical_symbols(); d = atoms.get_all_distances()
 o = sym.index("O")

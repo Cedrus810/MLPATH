@@ -9,9 +9,9 @@ PRRS 发现反应通道;PARS 组织、选择并精化代表路径;mature 补上�
 PRRS 发现;  PARS 选择;  mature 诊断(射击);  NEB/dimer 精化;  驻点/QM 验证。
 ```
 
-设计依据:[施工计划](../docs/PLAN_GEN_COMPAS_MATURATION_2026-10-03.md)
+设计依据:施工计划（本地归档，已作废）
 (§1 交付链、§3 文件契约、§4 M0–M6、§7 验收门)与
-[可行性评估](../docs/GEN_COMPAS_FEASIBILITY_2026-10-03.md)。
+可行性评估（本地归档，已作废）。
 
 ---
 

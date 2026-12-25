@@ -15,7 +15,7 @@ The chelating enol is the Z isomer, CC(=O)/C=C(\\O)c1ccccc1: 151 of 300 ETKDG co
 come out with r(O...O) < 3.0 A, minimum 2.615 A.
 """
 import sys, json
-sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from ase.io import write
@@ -28,7 +28,7 @@ from prrs.chemistry import chemical_key, classify_transition, reaction_event_key
 from prrs.config import SearchConfig
 from prrs.runner import curvature_spectrum, floor_residual
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 factory = lambda: mace_factory(MODEL, device="cuda", default_dtype="float64")
 cfg = SearchConfig(quench_fmax_eV_A=0.002)
 SMI = r"C\C(=O)\C=C(/O)c1ccccc1"          # STEREOZ, the chelating enol
@@ -144,8 +144,8 @@ out = dict(smiles=SMI, canonical=Chem.MolToSmiles(mol), atom_order="".join(sym),
            landscape=land, landscape_distinct_energies=uniq_E,
            landscape_distinct_keys=sorted(keys),
            landscape_span_meV=float((Es.max() - Es.min()) * 1e3))
-json.dump(out, open("/home/ruigengji/MLPATH/runs/p3_chelate_search.json", "w"),
+json.dump(out, open("<home>/MLPATH/runs/p3_chelate_search.json", "w"),
           indent=2, default=str)
-write("/home/ruigengji/MLPATH/runs/p3_A_chelated.extxyz", A)
-write("/home/ruigengji/MLPATH/runs/p3_B_chelated.extxyz", B)
+write("<home>/MLPATH/runs/p3_A_chelated.extxyz", A)
+write("<home>/MLPATH/runs/p3_B_chelated.extxyz", B)
 print("\nwrote runs/p3_chelate_search.json and the two chelated endpoints")

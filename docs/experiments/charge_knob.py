@@ -32,7 +32,7 @@ from prrs.config import SearchConfig                                 # noqa: E40
 from prrs.runner import hessian_vector_product                       # noqa: E402
 from prrs.reliability import GuardedCalculator                       # noqa: E402
 
-MACE = Path("/home/ruigengji/MLP/mace")
+MACE = Path("<home>/MLP/mace")
 MODELS = [
     ("MACE-OFF24_medium", MACE / "MACE-OFF24_medium.model"),
     ("MACE-omol-0-xl-4M", MACE / "mace-omol-0-extra-large-4M.model"),

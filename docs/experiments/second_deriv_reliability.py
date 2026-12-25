@@ -14,7 +14,7 @@ from ase.build import molecule
 from ase.optimize import LBFGS
 from mace.calculators import MACECalculator
 
-MODEL = "/home/kasuga/.cache/mace/MACE-OFF24_medium.model"
+MODEL = "<home>/.cache/mace/MACE-OFF24_medium.model"
 np.set_printoptions(precision=6, suppress=False, linewidth=140)
 
 def build(dtype):

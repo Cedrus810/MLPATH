@@ -3,7 +3,7 @@
 Zero search budget. Relax both tautomers, check the connectivity is what was intended, then
 compare chemical_key (state identity) against the reaction event (path identity).
 """
-import sys; sys.path.insert(0, "/home/ruigengji/MLPATH/src")
+import sys; sys.path.insert(0, "<home>/MLPATH/src")
 import numpy as np
 from ase import Atoms
 from ase.optimize import LBFGS
@@ -11,7 +11,7 @@ from prrs.calculators import mace_factory
 from prrs.chemistry import chemical_key, reaction_event_key, classify_transition
 from prrs.state import encode
 
-factory = lambda: mace_factory("/home/kasuga/.cache/mace/MACE-OFF24_medium.model",
+factory = lambda: mace_factory("<home>/.cache/mace/MACE-OFF24_medium.model",
                                device="cuda", default_dtype="float64")
 
 O1, O2 = np.array([-1.10, 1.15, 0.0]), np.array([1.24, 1.28, 0.0])

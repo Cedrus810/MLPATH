@@ -6,7 +6,7 @@ from ase.optimize import FIRE
 from prrs.calculators import mace_factory
 from prrs.state import encode
 
-S = "/tmp/claude-1000/-home-ruigengji-MLPATH/f74de3f6-4a7e-4dbb-aed5-a3d30f6fe292/scratchpad/"
+S = "/tmp/claude-1000/-home-<user>-MLPATH/f74de3f6-4a7e-4dbb-aed5-a3d30f6fe292/scratchpad/"
 meta = open(S+"rda_meta.txt").read().split("\n")
 b1, b2 = eval(meta[1]), eval(meta[2])
 atoms = Atoms("C6H10", positions=np.load(S+"rda_pos.npy"))
